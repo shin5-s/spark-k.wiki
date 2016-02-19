@@ -55,7 +55,7 @@ R を京上で動かすため次のような修正を R のソースコード
       --prefix=<インストール先> \
       --build=sparc64-unknown-linux-gnu --with-x=no \
       CFLAGS=-O2 CXXFLAGS=-O2 FCFLAGS=-O2 \
-      FLIBS="-lfj90f -lfj90i -lelf" \
+      FLIBS="-L/opt/FJSVtclang/GM-1.2.0-19/lib64 -lfj90f -lfj90i -lelf" \
       FPICFLAGS=-KPIC
     $ make
     $ sudo make install
