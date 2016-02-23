@@ -50,7 +50,7 @@ R を京上で動かすため次のような修正を R のソースコード
     $ export JAVA_HOME=/opt/local/openjdk7u45/
     $ export _JAVA_OPTIONS="-Xmx1024m"
     $ . /work/system/Env_base
-    $ LIBRARY_PATH=${LD_LIBRARY_PATH}
+    $ export LIBRARY_PATH=${LD_LIBRARY_PATH}
     $ ./configure \
       --prefix=<インストール先> \
       --build=sparc64-unknown-linux-gnu --with-x=no \
