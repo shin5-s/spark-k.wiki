@@ -1,4 +1,40 @@
 <pre>
+
+snappy のクロスビルド
+
+% diff -u Makefile.old Makefile
+--- Makefile.old	2016-03-29 16:19:56.000000000 +0900
++++ Makefile	2016-03-29 16:39:37.000000000 +0900
+@@ -40,14 +40,14 @@
+ $(SNAPPY_UNPACKED): $(SNAPPY_ARCHIVE)
+ 	$(TAR) xvfz $< -C $(TARGET)	
+ 	touch $@
+-	cd  $(SNAPPY_SRC_DIR) && ./configure
++	cd  $(SNAPPY_SRC_DIR) && ./configure --host=sparc64-unknown-linux-gnu
+ 
+ $(SNAPPY_GIT_UNPACKED):
+ 	@mkdir -p $(SNAPPY_SRC_DIR)
+ 	git clone $(GIT_REPO_URL) $(SNAPPY_SRC_DIR)
+ 	git --git-dir=$(SNAPPY_SRC_DIR)/.git --work-tree=$(SNAPPY_SRC_DIR) checkout -b local/snappy-$(GIT_SNAPPY_BRANCH) $(GIT_SNAPPY_BRANCH)
+ 	touch $@
+-	cd  $(SNAPPY_SRC_DIR) && ./autogen.sh && ./configure
++	cd  $(SNAPPY_SRC_DIR) && ./autogen.sh && ./configure --host=sparc64-unknown-linux-gnu
+ 
+ jni-header: $(SRC)/org/xerial/snappy/SnappyNative.h
+
+% cat ~/bin/sparc64-unknown-linux-gnu-gcc
+#!/bin/ksh
+fccpx -Xg $*
+
+% cat ~/bin/sparc64-unknown-linux-gnu-g++
+#!/bin/ksh
+FCCpx -Xg $*
+
+% 下記の make native ...
+ 
+</pre>
+
+<pre>
 3.3  	「京」でのコンパイル方法
 
 ビルドはすべて「京」のログインノードで行います。なお「京」Spark 起動終了機構のビルドはすべてスクリプトで構成されているため、ビルド作業は不要となります。
