@@ -1,5 +1,4 @@
 <pre>
-
 snappy のクロスビルド
 
 % diff -u Makefile.old Makefile
@@ -7,7 +6,7 @@ snappy のクロスビルド
 +++ Makefile	2016-03-29 16:39:37.000000000 +0900
 @@ -40,14 +40,14 @@
  $(SNAPPY_UNPACKED): $(SNAPPY_ARCHIVE)
- 	$(TAR) xvfz $< -C $(TARGET)	
+ 	$(TAR) xvfz $&lt; -C $(TARGET)	
  	touch $@
 -	cd  $(SNAPPY_SRC_DIR) && ./configure
 +	cd  $(SNAPPY_SRC_DIR) && ./configure --host=sparc64-unknown-linux-gnu
@@ -31,8 +30,9 @@ fccpx -Xg $*
 FCCpx -Xg $*
 
 % 下記の make native ...
- 
 </pre>
+
+***
 
 <pre>
 3.3  	「京」でのコンパイル方法
