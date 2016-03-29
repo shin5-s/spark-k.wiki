@@ -1,4 +1,5 @@
 ## snappy のクロスビルド
+(ちゃんと書き直してね)
 <pre>
 % diff -u Makefile.old Makefile
 --- Makefile.old	2016-03-29 16:19:56.000000000 +0900
