@@ -38,7 +38,11 @@ FCCpx -Xg $*
 ***
 
 <pre>
+Spark のビルド
+
 % git clone https://github.com/pf-aics-riken/spark
+% cd spark
+% ./make-distribution.sh --name custom-spark --tgz -Psparkr
 </pre>
 
 ***
