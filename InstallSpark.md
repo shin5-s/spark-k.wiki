@@ -1,6 +1,5 @@
+# snappy のクロスビルド
 <pre>
-snappy のクロスビルド
-
 % diff -u Makefile.old Makefile
 --- Makefile.old	2016-03-29 16:19:56.000000000 +0900
 +++ Makefile	2016-03-29 16:39:37.000000000 +0900
@@ -37,9 +36,8 @@ FCCpx -Xg $*
 
 ***
 
+# Spark のビルド
 <pre>
-Spark のビルド
-
 % git clone https://github.com/pf-aics-riken/spark
 % cd spark
 % ./make-distribution.sh --name custom-spark --tgz -Psparkr
