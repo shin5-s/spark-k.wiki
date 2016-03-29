@@ -30,6 +30,15 @@ fccpx -Xg $*
 FCCpx -Xg $*
 
 % 下記の make native ...
+
+... $ ２コ目の make が動かん
+... $ mvn が動かん
+</pre>
+
+***
+
+<pre>
+% git clone https://github.com/pf-aics-riken/spark
 </pre>
 
 ***
