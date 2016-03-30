@@ -88,7 +88,7 @@ $ git clone https://github.com/pf-aics-riken/spark -b spark-k-1.6.0
 
 ### ビルド
 
-github から memory alignment の patch 済みのソースを取ってきてビルドする。
+ビルドする。
 
 ビルドが完了すると tar で package された spark-1.6.0-bin-sparkk.tgz ができる。
 
