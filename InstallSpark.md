@@ -1,3 +1,9 @@
+## 概要
+
+1. フロントエンド用 R のビルド; 計算ノードの Spark のビルドにも必要n
+2. Snappy のクロスビルド
+3. Spark のビルド (JVM なので特にクロスの違いはない)
+
 ## snappy のクロスビルド
 (ちゃんと書き直してね)
 
@@ -39,10 +45,7 @@ FCCpx -Xg $*
 
 ***
 
-## Spark のビルド
-
-### 準備
-まず、R をビルド環境にインストールする
+## フロントエンド用 R をビルド&インストールする
 
 計算ノードのビルドとほぼ同じ: [[BuildR| BuildR]]
 
@@ -63,6 +66,10 @@ FCCpx -Xg $*
       CFLAGS=-O2 CXXFLAGS=-O2 FCFLAGS=-O2 FPICFLAGS=-KPIC \
       FLIBS="-L/opt/FJSVtclang/GM-1.2.0-19/lib64 -lfj90f -lfj90i -lelf"
     $ make
+
+***
+
+## Spark のビルド
 
 ### ビルド
 _JAVA_OPTIONS はめちゃ試行錯誤した... (夜になって計算機が空いたからだったら悲しい)
