@@ -48,18 +48,20 @@ R を京上で動かすため次のような修正を R のソースコード
 (<インストール先>は、R をインストールしたいパスに置き換えてください)。
 ビルド・インストールで合わせて 40 分程度の時間がかかります。
 
-    $ export JAVA_HOME=/opt/local/openjdk7u45/
-    $ export _JAVA_OPTIONS="-Xmx1024m"
+インストール先は /opt/aics/R
+
     $ . /work/system/Env_base
+    $ export JAVA_HOME=/opt/local/openjdk7u45/
+    $ export _JAVA_OPTIONS="-Xmx1g"
     $ export LIBRARY_PATH=${LD_LIBRARY_PATH}
     $ ./configure \
-      --prefix=<インストール先> \
+      --prefix=/opt/aics/R \
       --build=sparc64-unknown-linux-gnu --with-x=no \
-      CFLAGS=-O2 CXXFLAGS=-O2 FCFLAGS=-O2 \
-      FLIBS="-L/opt/FJSVtclang/GM-1.2.0-19/lib64 -lfj90f -lfj90i -lelf" \
-      FPICFLAGS=-KPIC
+      CFLAGS=-O2 CXXFLAGS=-O2 FCFLAGS=-O2 FPICFLAGS=-KPIC \
+      FLIBS="-L/opt/FJSVtclang/GM-1.2.0-19/lib64 -lfj90f -lfj90i -lelf"
     $ make
-    $ sudo make install
+    $ make check
+    ($ make install)
 
 ### 注意事項
 上記コマンド中で JAVA_HOME に指定しているパスは今後変更される可能性があ
