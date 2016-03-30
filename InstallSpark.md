@@ -51,18 +51,22 @@ FCCpx -Xg $*
 
 1. 取ってくる
 
-     $ wget https://cran.r-project.org/src/base/R-3/R-3.2.3.tar.gz
-    $ tar zxf R-3.2.3.tar.gz
-    $ cd R-3.2.3
+<pre>
+$ wget https://cran.r-project.org/src/base/R-3/R-3.2.3.tar.gz
+$ tar zxf R-3.2.3.tar.gz
+$ cd R-3.2.3
+</pre>
 
 2. ビルドする
 
 インストール先は /opt/aics/R
 
-    $ export JAVA_HOME=/opt/local/openjdk7u45
-    $ export _JAVA_OPTIONS="-Xmx1g"
-    $ ./configure --prefix=/opt/aics/R CFLAGS=-O2 CXXFLAGS=-O2 FCFLAGS=-O2
-    $ make
+<pre>
+$ export JAVA_HOME=/opt/local/openjdk7u45
+$ export _JAVA_OPTIONS="-Xmx1g"
+$ ./configure --prefix=/opt/aics/R CFLAGS=-O2 CXXFLAGS=-O2 FCFLAGS=-O2
+$ make
+</pre>
 
 ***
 
