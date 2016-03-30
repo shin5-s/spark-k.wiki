@@ -1,37 +1,7 @@
 ## 概要
 
-1. フロントエンド用 R のビルド (計算ノードの Spark のビルドにも必要)
-2. Snappy のクロスビルド
-3. Spark のビルド (JVM なので特にクロスの違いはない)
-
-## フロントエンド用 R のビルド
-
-計算ノードの Spark のビルドにも必要
-
-普通の Linux (x86_64) ビルドなので問題ないはず
-
-計算ノードのビルドとほぼ同じ: [[BuildR| BuildR]]
-
-1. 取ってくる
-
-<pre>
-$ wget https://cran.r-project.org/src/base/R-3/R-3.2.3.tar.gz
-$ tar zxf R-3.2.3.tar.gz
-$ cd R-3.2.3
-</pre>
-
-2. ビルドする
-
-インストール先は /opt/aics/R
-
-<pre>
-$ export JAVA_HOME=/opt/local/openjdk7u45
-$ export _JAVA_OPTIONS="-Xmx1g"
-$ ./configure --prefix=/opt/aics/R CFLAGS=-O2 CXXFLAGS=-O2 FCFLAGS=-O2
-$ make
-$ make check
-$ make install
-</pre>
+1. Snappy のクロスビルド (フロントエンド上でビルド)
+2. Spark のビルド (計算ノード上でビルド)
 
 ***
 
@@ -187,6 +157,37 @@ $ ./build/zinc-0.3.5.3/bin/zinc -shutdown
 </pre>
 
 ***
+
+## (不要) フロントエンド用 R のビルド
+
+計算ノードの Spark のビルドにも必要
+
+普通の Linux (x86_64) ビルドなので問題ないはず
+
+計算ノードのビルドとほぼ同じ: [[BuildR| BuildR]]
+
+1. 取ってくる
+
+<pre>
+$ wget https://cran.r-project.org/src/base/R-3/R-3.2.3.tar.gz
+$ tar zxf R-3.2.3.tar.gz
+$ cd R-3.2.3
+</pre>
+
+2. ビルドする
+
+インストール先は /opt/aics/R
+
+<pre>
+$ export JAVA_HOME=/opt/local/openjdk7u45
+$ export _JAVA_OPTIONS="-Xmx1g"
+$ ./configure --prefix=/opt/aics/R CFLAGS=-O2 CXXFLAGS=-O2 FCFLAGS=-O2
+$ make
+$ make check
+$ make install
+</pre>
+
+****
 
 <pre>
 3.3  	「京」でのコンパイル方法
