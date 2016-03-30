@@ -96,8 +96,8 @@ $ git clone https://github.com/pf-aics-riken/spark -b spark-k-1.6.0
 <pre>
 $ . /work/system/Env_base
 $ cd spark
-$ export PATH=/opt/aics/R/bin:$PATH
 $ export JAVA_HOME=/opt/local/openjdk7u45
+$ export PATH=$(JAVA_HOME)bin:/opt/aics/R/bin:$PATH
 $ export JAVA_TOOL_OPTIONS="-Xmx512m -Xss8m -XX:ReservedCodeCacheSize=128m -XX:ParallelGCThreads=1"
 $ ./build/zinc-0.3.5.3/bin/zinc -shutdown
 $ ./make-distribution.sh --name sparkk --tgz -Psparkr
