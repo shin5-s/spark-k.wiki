@@ -44,6 +44,25 @@ FCCpx -Xg $*
 ### 準備
 まず、R をビルド環境にインストールする
 
+計算ノードのビルドとほぼ同じ 
+[BuildR](https://github.com/pf-aics-riken/spark-k/wiki/BuildR)
+[BuildR]
+
+1. 取ってくる
+    $ wget https://cran.r-project.org/src/base/R-3/R-3.2.3.tar.gz
+
+2. ビルドする
+
+インストール先は /opt/aics/R
+
+    $ export JAVA_HOME=/opt/local/openjdk7u45/
+    $ export _JAVA_OPTIONS="-Xmx1g"
+    $ ./configure --prefix=/opt/aics/R \
+      --build=sparc64-unknown-linux-gnu --with-x=no \
+      CFLAGS=-O2 CXXFLAGS=-O2 FCFLAGS=-O2 FPICFLAGS=-KPIC \
+      FLIBS="-L/opt/FJSVtclang/GM-1.2.0-19/lib64 -lfj90f -lfj90i -lelf"
+    $ make
+
 ### ビルド
 _JAVA_OPTIONS はめちゃ試行錯誤した... (夜になって計算機が空いたからだったら悲しい)
 <pre>
