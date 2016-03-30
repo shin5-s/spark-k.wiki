@@ -83,11 +83,11 @@ _JAVA_OPTIONS はめちゃ試行錯誤した... (夜になって計算機が空�
 <pre>
 % git clone https://github.com/pf-aics-riken/spark -b spark-k-1.6.0
 % cd spark
-% export _JAVA_OPTIONS="-Xmx512m -Xss8m -XX:ReservedCodeCacheSize=128m -XX:ParallelGCThreads=1"
+% export JAVA_TOOL_OPTIONS="-Xmx512m -Xss8m -XX:ReservedCodeCacheSize=128m -XX:ParallelGCThreads=1"
 % ./make-distribution.sh --name custom-spark --tgz -Psparkr
 </pre>
 
-> MEMO: Options in _JAVA_OPTIONS are passed to JVM as default options.
+> MEMO: Options in JAVA_TOOL_OPTIONS are passed to JVM as default options.  A similar _JAVA_OPTIONS is defined by Oracle.
 
 環境変数を変更したら次のコマンドで zinc_server を停止する。
 (zinc server は scala のインクリメンタルビルドのためのプログラム)
