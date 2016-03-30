@@ -16,6 +16,10 @@ $ cd snappy-java
 
 以下のパッチを当てる。
 
+<pre>
+git apply snappy-java.patch.txt
+</pre>
+
 [https://github.com/pf-aics-riken/spark-k/blob/master/snappy-java.patch.txt](../blob/master/snappy-java.patch.txt)
 
 <pre>
