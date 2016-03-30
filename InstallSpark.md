@@ -5,9 +5,14 @@
 
 ***
 
-## snappy のクロスビルド
+## Snappy のクロスビルド
 
 Spark で使う圧縮ライブラリをクロス・ビルドする。
+
+<pre>
+$ git clone https://github.com/xerial/snappy-java.git -b 1.1.2
+$ cd snappy-java
+</pre>
 
 以下のパッチを当てる。
 
