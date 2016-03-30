@@ -140,6 +140,7 @@ FCCpx -Xg $*
 
 <pre>
 $ export JAVA_HOME=/usr/java/jdk1.7.0_67
+$ export JAVA_TOOL_OPTIONS="-Xmx3g -XX:ParallelGCThreads=1"
 $ export PATH=~/bin:${PATH}
 $ make native
 $ make (or make package)
