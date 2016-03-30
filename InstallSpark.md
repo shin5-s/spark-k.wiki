@@ -51,6 +51,8 @@ _JAVA_OPTIONS はめちゃ試行錯誤した... (夜になって計算機が空�
 % ./make-distribution.sh --name custom-spark --tgz -Psparkr
 </pre>
 
+> MEMO: Options in _JAVA_OPTIONS are passed to JVM as default options
+
 ***
 
 <pre>
