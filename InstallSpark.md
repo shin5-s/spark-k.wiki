@@ -41,8 +41,10 @@ FCCpx -Xg $*
 
 ## Spark のビルド
 
-まず、R をビルド環境にインストールする。
+### 準備
+まず、R をビルド環境にインストールする
 
+### ビルド
 _JAVA_OPTIONS はめちゃ試行錯誤した... (夜になって計算機が空いたからだったら悲しい)
 <pre>
 % git clone https://github.com/pf-aics-riken/spark -b spark-k-1.6.0
