@@ -53,6 +53,12 @@ _JAVA_OPTIONS はめちゃ試行錯誤した... (夜になって計算機が空�
 
 > MEMO: Options in _JAVA_OPTIONS are passed to JVM as default options.
 
+環境変数を変更したら次のコマンドで zinc_server を停止する。
+(zinc server は scala のインクリメンタルビルドのためのプログラム)
+<pre>
+$ ./build/zinc-0.3.5.3/bin/zinc -shutdown
+</pre>
+
 ***
 
 <pre>
