@@ -154,10 +154,10 @@ $ mvn install:install-file -Dfile=target/snappy-java-1.1.2.jar \
 ### ビルド
 _JAVA_OPTIONS はめちゃ試行錯誤した... (夜になって計算機が空いたからだったら悲しい)
 <pre>
-% git clone https://github.com/pf-aics-riken/spark -b spark-k-1.6.0
-% cd spark
-% export JAVA_TOOL_OPTIONS="-Xmx512m -Xss8m -XX:ReservedCodeCacheSize=128m -XX:ParallelGCThreads=1"
-% ./make-distribution.sh --name sparkk --tgz -Psparkr
+$ git clone https://github.com/pf-aics-riken/spark -b spark-k-1.6.0
+$ cd spark
+$ export JAVA_TOOL_OPTIONS="-Xmx512m -Xss8m -XX:ReservedCodeCacheSize=128m -XX:ParallelGCThreads=1"
+$ ./make-distribution.sh --name sparkk --tgz -Psparkr
 </pre>
 
 > MEMO: "-Psparkr" adds a profile for using R language.
