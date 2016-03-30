@@ -1,5 +1,6 @@
 ## snappy のクロスビルド
 (ちゃんと書き直してね)
+
 Spark で使う圧縮ライブラリをクロス・ビルドする。
 <pre>
 % diff -u Makefile.old Makefile
