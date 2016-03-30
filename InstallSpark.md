@@ -154,7 +154,7 @@ $ mvn install:install-file -Dfile=target/snappy-java-1.1.2.jar \
 
 github から memory alignment の patch 済みのソースを取ってきてビルドする。
 
-tar で package された spark-1.6.0-bin-sparkk.tgz ができる。
+ビルドが完了すると tar で package された spark-1.6.0-bin-sparkk.tgz ができる。
 
 <pre>
 $ git clone https://github.com/pf-aics-riken/spark -b spark-k-1.6.0
