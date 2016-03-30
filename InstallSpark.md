@@ -87,6 +87,10 @@ github から memory alignment の patch 済みのソースを取ってくる。
 $ git clone https://github.com/pf-aics-riken/spark -b spark-k-1.6.0
 </pre>
 
+<pre>
+$ cd $(HOME)/bin
+$ ln -s apache-maven-3.3.3/bin/mvn mvn
+
 ### ビルド
 
 ビルドする。
@@ -97,7 +101,7 @@ $ git clone https://github.com/pf-aics-riken/spark -b spark-k-1.6.0
 $ . /work/system/Env_base
 $ cd spark
 $ export JAVA_HOME=/opt/local/openjdk7u45
-$ export PATH=$(JAVA_HOME)bin:/opt/aics/R/bin:$PATH
+$ export PATH=path-to-maven/bin:$(JAVA_HOME)/bin:/opt/aics/R/bin:$PATH
 $ export JAVA_TOOL_OPTIONS="-Xmx512m -Xss8m -XX:ReservedCodeCacheSize=128m -XX:ParallelGCThreads=1"
 $ ./build/zinc-0.3.5.3/bin/zinc -shutdown
 $ ./make-distribution.sh --name sparkk --tgz -Psparkr
