@@ -94,6 +94,7 @@ $ git clone https://github.com/pf-aics-riken/spark -b spark-k-1.6.0
 ビルドが完了すると tar で package された spark-1.6.0-bin-sparkk.tgz ができる。
 
 <pre>
+$ . /work/system/Env_base
 $ cd spark
 $ export PATH=/opt/aics/R/bin:$PATH
 $ export JAVA_HOME=/opt/local/openjdk7u45
