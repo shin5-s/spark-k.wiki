@@ -32,7 +32,8 @@ Makefile のパッチだけ当てる。
 Makefile.common の方はパッチの代わりに以下の方法で make する。
 
 <pre>
-make native \
+$ export JAVA_HOME=/usr/java/jdk1.7.0_67
+$ make native \
   OS_NAME=Linux OS_ARCH=sparcv9 \
   CXX=FCCpx \
   CXXFLAGS="-Ilib/inc_linux -I${JAVA_HOME}/include -Ilib/inc_mac -O2 -Xg -KPIC -fvisibility=hidden -Itarget/snappy-1.1.2 -DHAVE_CONFIG_H" \
@@ -94,6 +95,7 @@ $ git clone https://github.com/pf-aics-riken/spark -b spark-k-1.6.0
 
 <pre>
 $ cd spark
+$ export JAVA_HOME=/usr/java/jdk1.7.0_67
 $ export JAVA_TOOL_OPTIONS="-Xmx512m -Xss8m -XX:ReservedCodeCacheSize=128m -XX:ParallelGCThreads=1"
 $ ./make-distribution.sh --name sparkk --tgz -Psparkr
 </pre>
