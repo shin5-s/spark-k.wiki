@@ -61,10 +61,7 @@ FCCpx -Xg $*
 
     $ export JAVA_HOME=/opt/local/openjdk7u45
     $ export _JAVA_OPTIONS="-Xmx1g"
-    $ ./configure --prefix=/opt/aics/R \
-      --build=sparc64-unknown-linux-gnu --with-x=no \
-      CFLAGS=-O2 CXXFLAGS=-O2 FCFLAGS=-O2 FPICFLAGS=-KPIC \
-      FLIBS="-L/opt/FJSVtclang/GM-1.2.0-19/lib64 -lfj90f -lfj90i -lelf"
+    $ ./configure --prefix=/opt/aics/R CFLAGS=-O2 CXXFLAGS=-O2 FCFLAGS=-O2
     $ make
 
 ***
