@@ -142,6 +142,7 @@ FCCpx -Xg $*
 $ export JAVA_HOME=/usr/java/jdk1.7.0_67
 $ export PATH=~/bin:${PATH}
 $ make native
+$ make (or make package)
 </pre>
 
 ### maven ローカルリポジトリへの配置
