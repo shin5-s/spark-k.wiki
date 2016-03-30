@@ -16,6 +16,8 @@ $ cd snappy-java
 
 以下のパッチを当てる。
 
+[snappy-java.patch.txt](../../snappy-java.patch.txt)
+
 <pre>
 $ git diff
 diff --git a/Makefile b/Makefile
