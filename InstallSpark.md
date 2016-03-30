@@ -177,7 +177,7 @@ spark-1.6.0-bin-sparkk/ 以下に bin、sbin、lib 等がある。
 $ cd /opt/aics
 $ mkdir spark
 $ cd spark
-$ tar zxf spark-1.6.0-bin-sparkk.tgz
+$ tar zxf ~/spark/spark-1.6.0-bin-sparkk.tgz
 </pre>
 
 ビルド途中で環境変数を変更する場合は、zinc server を停止する (zinc server は scala のインクリメンタルビルドのためのプログラム)。
