@@ -161,11 +161,9 @@ _JAVA_OPTIONS はめちゃ試行錯誤した... (夜になって計算機が空�
 </pre>
 
 > MEMO: "-Psparkr" adds a profile for using R language.
-
 > MEMO: Options in JAVA_TOOL_OPTIONS are passed to JVM as default options.  A similar _JAVA_OPTIONS is defined by Oracle.
 
-環境変数を変更したら次のコマンドで zinc_server を停止する。
-(zinc server は scala のインクリメンタルビルドのためのプログラム)
+環境変数を変更したら zinc server を停止する (zinc server は scala のインクリメンタルビルドのためのプログラム)。
 <pre>
 $ ./build/zinc-0.3.5.3/bin/zinc -shutdown
 </pre>
