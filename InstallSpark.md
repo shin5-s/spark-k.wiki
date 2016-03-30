@@ -9,6 +9,8 @@
 
 Spark で使う圧縮ライブラリをクロス・ビルドする。
 
+(branch がなくなってるので、commit で指定する)。
+
 <pre>
 $ git clone https://github.com/xerial/snappy-java.git
 $ cd snappy-java
