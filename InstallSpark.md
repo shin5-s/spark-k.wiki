@@ -1,5 +1,6 @@
 ## snappy のクロスビルド
 (ちゃんと書き直してね)
+Spark で使う圧縮ライブラリをクロス・ビルドする。
 <pre>
 % diff -u Makefile.old Makefile
 --- Makefile.old	2016-03-29 16:19:56.000000000 +0900
@@ -38,6 +39,9 @@ FCCpx -Xg $*
 ***
 
 ## Spark のビルド
+
+まず、R をビルド環境にインストールする。
+
 _JAVA_OPTIONS はめちゃ試行錯誤した... (夜になって計算機が空いたからだったら悲しい)
 <pre>
 % git clone https://github.com/pf-aics-riken/spark -b spark-k-1.6.0
