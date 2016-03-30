@@ -151,7 +151,11 @@ $ mvn install:install-file -Dfile=target/snappy-java-1.1.2.jar \
 ## Spark のビルド
 
 ### ビルド
-_JAVA_OPTIONS はめちゃ試行錯誤した... (夜になって計算機が空いたからだったら悲しい)
+
+github から memory alignment の patch 済みのソースを取ってきてビルドする。
+
+tar で package された spark-1.6.0-bin-sparkk.tgz ができる。
+
 <pre>
 $ git clone https://github.com/pf-aics-riken/spark -b spark-k-1.6.0
 $ cd spark
@@ -159,7 +163,20 @@ $ export JAVA_TOOL_OPTIONS="-Xmx512m -Xss8m -XX:ReservedCodeCacheSize=128m -XX:P
 $ ./make-distribution.sh --name sparkk --tgz -Psparkr
 </pre>
 
+計算ノード上で、/opt/aics/spark 以下に spark-1.6.0-bin-sparkk.tgz を展開する。
+
+spark-1.6.0-bin-sparkk/ 以下に bin、sbin、lib 等がある。
+
+<pre>
+$ cd /opt/aics
+$ mkdir spark
+$ cd spark
+$ tar zxf spark-1.6.0-bin-sparkk.tgz
+
+</pre>
+
 > MEMO: "-Psparkr" adds a profile for using R language.
+> MEMO: JAVA_TOOL_OPTIONS はめちゃ試行錯誤した...
 > MEMO: Options in JAVA_TOOL_OPTIONS are passed to JVM as default options.  A similar _JAVA_OPTIONS is defined by Oracle.
 
 環境変数を変更したら zinc server を停止する (zinc server は scala のインクリメンタルビルドのためのプログラム)。
