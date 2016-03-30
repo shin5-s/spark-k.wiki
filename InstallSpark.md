@@ -169,7 +169,7 @@ $ ./make-distribution.sh --name sparkk --tgz -Psparkr
 
 > MEMO: Options in JAVA_TOOL_OPTIONS are passed to JVM as default options.  A similar _JAVA_OPTIONS is defined by Oracle.
 
-計算ノード上で、/opt/aics/spark 以下に spark-1.6.0-bin-sparkk.tgz を展開する。
+次に、計算ノード上で /opt/aics/spark 以下に spark-1.6.0-bin-sparkk.tgz を展開する。
 
 spark-1.6.0-bin-sparkk/ 以下に bin、sbin、lib 等がある。
 
