@@ -29,6 +29,7 @@ $ export JAVA_HOME=/opt/local/openjdk7u45
 $ export _JAVA_OPTIONS="-Xmx1g"
 $ ./configure --prefix=/opt/aics/R CFLAGS=-O2 CXXFLAGS=-O2 FCFLAGS=-O2
 $ make
+$ make check
 $ make install
 </pre>
 
