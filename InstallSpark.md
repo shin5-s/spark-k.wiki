@@ -124,7 +124,7 @@ index e152b68..ae9b6f4 100755
  STRIP     := $($(os_arch)_STRIP)
 </pre>
 
-### クロスの gcc はないので fcc の代用する
+### クロスの gcc がないので fcc で代用する
 
 <pre>
 % cat ~/bin/sparc64-unknown-linux-gnu-gcc
