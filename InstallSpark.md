@@ -1,5 +1,6 @@
 ## 概要
 
+0. Maven を入れる
 1. Snappy のクロスビルド (フロントエンド上でビルド)
 2. Spark のビルド (計算ノード上でビルド)
 
@@ -86,10 +87,6 @@ github から memory alignment の patch 済みのソースを取ってくる。
 <pre>
 $ git clone https://github.com/pf-aics-riken/spark -b spark-k-1.6.0
 </pre>
-
-<pre>
-$ cd $(HOME)/bin
-$ ln -s apache-maven-3.3.3/bin/mvn mvn
 
 ### ビルド
 
