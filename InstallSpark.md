@@ -9,7 +9,9 @@
 
 Spark で使う圧縮ライブラリをクロス・ビルドする。
 
-(branch がなくなってるので、commit で指定する)。
+### Snappy-java を取ってくる。
+
+branch がなくなってるので、commit で指定する。
 
 <pre>
 $ git clone https://github.com/xerial/snappy-java.git
@@ -17,7 +19,7 @@ $ cd snappy-java
 $ git checkout eaac67b703ecfeb98cb3b62ea3949be9f6572b93 -b 1.1.2
 </pre>
 
-以下のパッチを当てる。
+### パッチを当てる
 
 [https://github.com/pf-aics-riken/spark-k/blob/master/snappy-java.patch.txt](../blob/master/snappy-java.patch.txt)
 
@@ -122,6 +124,8 @@ index e152b68..ae9b6f4 100755
  STRIP     := $($(os_arch)_STRIP)
 </pre>
 
+### クロスの gcc はないので fcc の代用する
+
 <pre>
 % cat ~/bin/sparc64-unknown-linux-gnu-gcc
 #!/bin/ksh
@@ -132,16 +136,12 @@ fccpx -Xg $*
 FCCpx -Xg $*
 </pre>
 
+### make する
+
 <pre>
 $ export JAVA_HOME=/usr/java/jdk1.7.0_67
 $ export PATH=~/bin:${PATH}
 $ make native
-</pre>
-
-### Snappy-java のビルド
-
-<pre>
-$ make
 </pre>
 
 ### maven ローカルリポジトリへの配置
