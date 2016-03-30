@@ -51,7 +51,7 @@ FCCpx -Xg $*
 
 1. 取ってくる
 
-    $ wget https://cran.r-project.org/src/base/R-3/R-3.2.3.tar.gz
+     $ wget https://cran.r-project.org/src/base/R-3/R-3.2.3.tar.gz
     $ tar zxf R-3.2.3.tar.gz
     $ cd R-3.2.3
 
