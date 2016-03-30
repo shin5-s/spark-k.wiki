@@ -59,7 +59,7 @@ FCCpx -Xg $*
 
 インストール先は /opt/aics/R
 
-    $ export JAVA_HOME=/opt/local/openjdk7u45/
+    $ export JAVA_HOME=/opt/local/openjdk7u45
     $ export _JAVA_OPTIONS="-Xmx1g"
     $ ./configure --prefix=/opt/aics/R \
       --build=sparc64-unknown-linux-gnu --with-x=no \
