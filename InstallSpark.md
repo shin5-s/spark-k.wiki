@@ -117,7 +117,7 @@ FCCpx -Xg $*
 </pre>
 
 <pre>
-$ export JAVA_HOME=/opt/local/openjdk7u45
+$ export JAVA_HOME=/usr/java/jdk1.7.0_67
 $ export PATH=~/bin:${PATH}
 $ make native
 </pre>
