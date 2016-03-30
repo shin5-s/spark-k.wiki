@@ -160,7 +160,7 @@ _JAVA_OPTIONS はめちゃ試行錯誤した... (夜になって計算機が空�
 % ./make-distribution.sh --name sparkk --tgz -Psparkr
 </pre>
 
-"-Psparkr" adds "profile" for R.
+> MEMO: "-Psparkr" adds a profile for using R language.
 
 > MEMO: Options in JAVA_TOOL_OPTIONS are passed to JVM as default options.  A similar _JAVA_OPTIONS is defined by Oracle.
 
