@@ -75,16 +75,24 @@ $ mvn install:install-file -Dfile=target/snappy-java-1.1.2.jar \
 
 ## Spark のビルド
 
-### ビルド
-
 計算ノードでビルドする。
+
+### git clone する
+
+フロントエンドで git clone する。計算ノードに git が入ってない。
+github から memory alignment の patch 済みのソースを取ってくる。
+
+<pre>
+$ git clone https://github.com/pf-aics-riken/spark -b spark-k-1.6.0
+</pre>
+
+### ビルド
 
 github から memory alignment の patch 済みのソースを取ってきてビルドする。
 
 ビルドが完了すると tar で package された spark-1.6.0-bin-sparkk.tgz ができる。
 
 <pre>
-$ git clone https://github.com/pf-aics-riken/spark -b spark-k-1.6.0
 $ cd spark
 $ export JAVA_TOOL_OPTIONS="-Xmx512m -Xss8m -XX:ReservedCodeCacheSize=128m -XX:ParallelGCThreads=1"
 $ ./make-distribution.sh --name sparkk --tgz -Psparkr
