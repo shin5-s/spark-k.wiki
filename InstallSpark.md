@@ -77,6 +77,8 @@ $ mvn install:install-file -Dfile=target/snappy-java-1.1.2.jar \
 
 ### ビルド
 
+計算ノードでビルドする。
+
 github から memory alignment の patch 済みのソースを取ってきてビルドする。
 
 ビルドが完了すると tar で package された spark-1.6.0-bin-sparkk.tgz ができる。
