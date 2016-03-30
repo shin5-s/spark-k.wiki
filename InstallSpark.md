@@ -19,11 +19,24 @@ $ git checkout eaac67b703ecfeb98cb3b62ea3949be9f6572b93 -b 1.1.2
 
 以下のパッチを当てる。
 
-
 [https://github.com/pf-aics-riken/spark-k/blob/master/snappy-java.patch.txt](../blob/master/snappy-java.patch.txt)
 
 <pre>
 git apply snappy-java.patch.txt
+</pre>
+
+このパッチじゃうまく動かない。パッチの代わりに以下の方法で make する。
+
+<pre>
+make native \
+  USE_GIT=yes \
+  GIT_REPO_URL=https://github.com/google/snappy.git \
+  GIT_SNAPPY_BRANCH=1ff9be9b8fafc8528ca9e055646f5932aa5db9c4 \
+  OS_NAME=Linux OS_ARCH=sparcv9 \
+  CXX=FCCpx \
+  CXXFLAGS="-Ilib/inc_linux -I${JAVA_HOME}/include -Ilib/inc_mac -O2 -Xg -KPIC -fvisibility=hidden -Itarget/snappy-1.1.2 -DHAVE_CONFIG_H" \
+  STRIP=/opt/FJSVtclang/GM-1.2.0-19/util/bin/sparc64-unknown-linux-gnu-strip \
+  LINKFLAGS="-shared"
 </pre>
 
 <pre>
