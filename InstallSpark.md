@@ -172,14 +172,14 @@ $ cd /opt/aics
 $ mkdir spark
 $ cd spark
 $ tar zxf spark-1.6.0-bin-sparkk.tgz
-
 </pre>
 
 > MEMO: "-Psparkr" adds a profile for using R language.
 > MEMO: JAVA_TOOL_OPTIONS はめちゃ試行錯誤した...
 > MEMO: Options in JAVA_TOOL_OPTIONS are passed to JVM as default options.  A similar _JAVA_OPTIONS is defined by Oracle.
 
-環境変数を変更したら zinc server を停止する (zinc server は scala のインクリメンタルビルドのためのプログラム)。
+ビルド途中で環境変数を変更する場合は、zinc server を停止する (zinc server は scala のインクリメンタルビルドのためのプログラム)。
+
 <pre>
 $ ./build/zinc-0.3.5.3/bin/zinc -shutdown
 </pre>
