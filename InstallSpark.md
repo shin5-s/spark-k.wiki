@@ -46,7 +46,8 @@ FCCpx -Xg $*
 
 計算ノードのビルドとほぼ同じ 
 [BuildR](https://github.com/pf-aics-riken/spark-k/wiki/BuildR)
-[BuildR]
+
+[[BuildR| BuildR]]
 
 1. 取ってくる
     $ wget https://cran.r-project.org/src/base/R-3/R-3.2.3.tar.gz
