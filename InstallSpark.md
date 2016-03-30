@@ -7,7 +7,10 @@
 
 ## snappy のクロスビルド
 
-### Spark で使う圧縮ライブラリをクロス・ビルドする。
+Spark で使う圧縮ライブラリをクロス・ビルドする。
+
+以下のパッチを当てる。
+
 <pre>
 $ git diff
 diff --git a/Makefile b/Makefile
@@ -90,7 +93,9 @@ index e152b68..ae9b6f4 100755
  
  CXX        := $($(os_arch)_CXX)
  STRIP     := $($(os_arch)_STRIP)
+</pre>
 
+<pre>
 % cat ~/bin/sparc64-unknown-linux-gnu-gcc
 #!/bin/ksh
 fccpx -Xg $*
@@ -98,7 +103,9 @@ fccpx -Xg $*
 % cat ~/bin/sparc64-unknown-linux-gnu-g++
 #!/bin/ksh
 FCCpx -Xg $*
+</pre>
 
+<pre>
 $ export PATH=~/bin:${PATH}
 $ make native
 </pre>
