@@ -157,33 +157,4 @@ $ sudo cp spark-k-wait-initialize.py /opt/spark-k/spark-k-wait-initialize
 $ sudo cp spark-k-wait-spark-job-finish.py /opt/spark-k/spark-k-wait-spark-job-finish
 $ sudo chmod -R a+rx /opt/spark-k
 </pre>
-***
 
-## (不要) フロントエンド用 R のビルド
-
-計算ノードの Spark のビルドにも必要
-
-普通の Linux (x86_64) ビルドなので問題ないはず
-
-計算ノードのビルドとほぼ同じ: [[BuildR| BuildR]]
-
-1. 取ってくる
-
-<pre>
-$ wget https://cran.r-project.org/src/base/R-3/R-3.2.3.tar.gz
-$ tar zxf R-3.2.3.tar.gz
-$ cd R-3.2.3
-</pre>
-
-2. ビルドする
-
-インストール先は /opt/aics/R
-
-<pre>
-$ export JAVA_HOME=/opt/local/openjdk7u45
-$ export _JAVA_OPTIONS="-Xmx1g"
-$ ./configure --prefix=/opt/aics/R CFLAGS=-O2 CXXFLAGS=-O2 FCFLAGS=-O2
-$ make
-$ make check
-$ make install
-</pre>
