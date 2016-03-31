@@ -101,13 +101,14 @@ $ git checkout spark-k-1.6.0
 
 <pre>
 $ export JAVA_HOME=/usr/java/jdk1.7.0_67
-$ export PATH=~/local/opt/maven/bin:$JAVA_HOME/bin:/opt/aics/R/bin:$PATH
+$ export PATH=$JAVA_HOME/bin:/opt/aics/R/bin:$PATH
 $ export JAVA_TOOL_OPTIONS="-Xmx512m -Xss8m -XX:ReservedCodeCacheSize=128m -XX:ParallelGCThreads=1"
+$ ./build/mvn
 $ ./build/zinc-0.3.5.3/bin/zinc -shutdown
-$ ./make-distribution.sh --name sparkk --tgz --mvn `which mvn` -Psparkr
+$ ./make-distribution.sh --name sparkk --tgz -Psparkr
 </pre>
 
-「zinc -shutdown」の行は初回ビルド時に失敗するが問題はない。
+* ./build/mvn はエラーとなるが問題ない
 
 > MEMO: "-Psparkr" adds a profile for using R language.
 
