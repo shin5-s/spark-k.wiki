@@ -99,7 +99,23 @@ github から memory alignment の patch 済みのソースを取ってくる。
     $ ./build/zinc-0.3.5.3/bin/zinc -shutdown
     $ ./make-distribution.sh --name sparkk --tgz -Psparkr
 
-* ./build/mvn はエラーとなるが問題ない
+* ./build/mvn で次のようなエラーが出力されるが問題はない
+    [ERROR] No goals have been specified for this build. You must specify a valid
+    lifecycle phase or a goal in the format <plugin-prefix>:<goal> or
+    <plugin-group-id>:<plugin-artifact-id>[:<plugin-version>]:<goal>. Available
+    lifecycle phases are: validate, initialize, generate-sources, process-sources,
+    generate-resources, process-resources, compile, process-classes,
+    generate-test-sources, process-test-sources, generate-test-resources,
+    process-test-resources, test-compile, process-test-classes, test,
+    prepare-package, package, pre-integration-test, integration-test,
+    post-integration-test, verify, install, deploy, pre-clean, clean, post-clean,
+    pre-site, site, post-site, site-deploy. -> [Help 1]
+    [ERROR] 
+    [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+    [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+    [ERROR] 
+    [ERROR] For more information about the errors and possible solutions, please read the following articles:
+    [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/NoGoalSpecifiedException
 
 ### 4.3. インストール
 
