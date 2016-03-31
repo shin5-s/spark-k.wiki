@@ -10,20 +10,16 @@
 
 次のようにして maven をローカルにインストールする。
 
-<pre>
-$ wget http://ftp.yz.yamagata-u.ac.jp/pub/network/apache/maven/maven-3/3.3.3/binaries/apache-maven-3.3.3-bin.zip
-$ unzip apache-maven-3.3.3-bin.zip
-$ mkdir -p ~/local/opt
-$ mv apache-maven-3.3.3 ~/local/opt/maven
-</pre>
+    $ wget http://ftp.yz.yamagata-u.ac.jp/pub/network/apache/maven/maven-3/3.3.3/binaries/apache-maven-3.3.3-bin.zip
+    $ unzip apache-maven-3.3.3-bin.zip
+    $ mkdir -p ~/local/opt
+    $ mv apache-maven-3.3.3 ~/local/opt/maven
 
 ## 環境変数の設定
 
-<pre>
-$ export JAVA_HOME=/usr/java/jdk1.7.0_67
-$ export PATH=~/local/opt/maven/bin:${JAVA_HOME}/bin:/opt/aics/R/bin:$PATH
-$ export JAVA_TOOL_OPTIONS="-Xmx1g -XX:ParallelGCThreads=1"
-</pre>
+    $ export JAVA_HOME=/usr/java/jdk1.7.0_67
+    $ export PATH=~/local/opt/maven/bin:${JAVA_HOME}/bin:/opt/aics/R/bin:$PATH
+    $ export JAVA_TOOL_OPTIONS="-Xmx1g -XX:ParallelGCThreads=1"
 
 ## Snappy のクロスビルド
 
@@ -33,51 +29,46 @@ Spark で使う圧縮ライブラリをクロス・ビルドする。
 
 snappy-java リポジトリの 1.1.2 タグを使用する。
 
-<pre>
-$ git clone https://github.com/xerial/snappy-java.git
-$ cd snappy-java
-$ git checkout 1.1.2 -b 1.1.2
-</pre>
+    $ git clone https://github.com/xerial/snappy-java.git
+    $ cd snappy-java
+    $ git checkout 1.1.2 -b 1.1.2
 
 ### パッチを当てる
 前節と同じディレクトリで、次のコマンドでパッチを取得し、パッチを適用する。
-<pre>
-$ git reset HEAD --hard
-$ wget https://raw.githubusercontent.com/pf-aics-riken/spark-k/master/snappy-java.patch.txt
-$ git apply snappy-java.patch.txt
-</pre>
+
+    $ git reset HEAD --hard
+    $ wget https://raw.githubusercontent.com/pf-aics-riken/spark-k/master/snappy-java.patch.txt
+    $ git apply snappy-java.patch.txt
 
 ### クロスの gcc がないので fcc で代用する
 fcc は富士通のコンパイラ (fccpx はクロスコンパイラ)
-<pre>
-$ mkdir -p ~/bin/
-$ cat > ~/bin/sparc64-unknown-linux-gnu-gcc
-#!/bin/ksh
-fccpx -Xg $*
-$ cat > ~/bin/sparc64-unknown-linux-gnu-g++
-#!/bin/ksh
-FCCpx -Xg $*
-$ chmod +x ~/bin/*
-</pre>
+
+    $ mkdir -p ~/bin/
+    $ cat > ~/bin/sparc64-unknown-linux-gnu-gcc
+    #!/bin/ksh
+    fccpx -Xg $*
+    $ cat > ~/bin/sparc64-unknown-linux-gnu-g++
+    #!/bin/ksh
+    FCCpx -Xg $*
+    $ chmod +x ~/bin/*
 
 ### make する
 snappy-java を clone したディレクトリ上で、次のコマンドを実行する。
-<pre>
-$ export JAVA_HOME=/usr/java/jdk1.7.0_67
-$ export JAVA_TOOL_OPTIONS="-Xmx3g -XX:ParallelGCThreads=1"
-$ export PATH=~/bin:${PATH}
-$ make
-</pre>
+
+    $ export JAVA_HOME=/usr/java/jdk1.7.0_67
+    $ export JAVA_TOOL_OPTIONS="-Xmx3g -XX:ParallelGCThreads=1"
+    $ export PATH=~/bin:${PATH}
+    $ make
 
 ### maven ローカルリポジトリへの配置
 
 前節と同じディレクトリで、次のコマンドにより maven ローカルリポジトリ (~/.m2 の下) に前の手順で作成した Snappy-java の jar ファイルを配置する。
-<pre>
-$ export PATH=~/local/opt/maven/bin:${PATH}
-$ mvn install:install-file -Dfile=target/snappy-java-1.1.2.jar \
-  -DgroupId=org.xerial.snappy -DartifactId=snappy-java \
-  -Dversion=1.1.2 -Dpackaging=jar -DgeneratePom=true
-</pre>
+
+    $ export PATH=~/local/opt/maven/bin:${PATH}
+    $ mvn install:install-file -Dfile=target/snappy-java-1.1.2.jar \
+      -DgroupId=org.xerial.snappy -DartifactId=snappy-java \
+      -Dversion=1.1.2 -Dpackaging=jar -DgeneratePom=true
+
 maven ローカルリポジトリに置いたファイルは Spark のビルド時に使用される。
 
 ## Spark のビルド
@@ -88,11 +79,9 @@ maven ローカルリポジトリに置いたファイルは Spark のビルド�
 
 github から memory alignment の patch 済みのソースを取ってくる。
 
-<pre>
-$ git clone https://github.com/pf-aics-riken/spark
-$ cd spark
-$ git checkout spark-k-1.6.0
-</pre>
+    $ git clone https://github.com/pf-aics-riken/spark
+    $ cd spark
+    $ git checkout spark-k-1.6.0
 
 ### ビルド
 
@@ -100,11 +89,9 @@ $ git checkout spark-k-1.6.0
 
 ビルドが完了すると tar で package された spark-1.6.0-bin-sparkk.tgz ができる。
 
-<pre>
-$ ./build/mvn
-$ ./build/zinc-0.3.5.3/bin/zinc -shutdown
-$ ./make-distribution.sh --name sparkk --tgz -Psparkr
-</pre>
+    $ ./build/mvn
+    $ ./build/zinc-0.3.5.3/bin/zinc -shutdown
+    $ ./make-distribution.sh --name sparkk --tgz -Psparkr
 
 * ./build/mvn はエラーとなるが問題ない
 
@@ -112,36 +99,29 @@ $ ./make-distribution.sh --name sparkk --tgz -Psparkr
 
 spark-1.6.0-bin-sparkk/ 以下に bin、sbin、lib 等がある。
 
-<pre>
-$ cd /opt/aics
-$ mkdir spark
-$ cd spark
-$ tar zxf ~/spark/spark-1.6.0-bin-sparkk.tgz
-</pre>
+    $ cd /opt/aics
+    $ mkdir spark
+    $ cd spark
+    $ tar zxf ~/spark/spark-1.6.0-bin-sparkk.tgz
 
 ビルド途中で環境変数を変更する場合は、zinc server を停止する (zinc server は scala のインクリメンタルビルドのためのプログラム)。
 
-<pre>
-$ ./build/zinc-0.3.5.3/bin/zinc -shutdown
-</pre>
+    $ ./build/zinc-0.3.5.3/bin/zinc -shutdown
 
 ## spark-k のインストール
 
 フロントエンド側で git clone してスクリプトを取得する。
-<pre>
-$ export PATH=/opt/local/Python-2.7.3/bin:${PATH}
-$ git clone https://github.com/pf-aics-riken/spark-k.git
-</pre>
+
+    $ export PATH=/opt/local/Python-2.7.3/bin:${PATH}
+    $ git clone https://github.com/pf-aics-riken/spark-k.git
 
 計算ノード側にディレクトリごとコピーし、次のようにファイルをインストールする。
-<pre>
-$ cd spark-k
-$ sudo cp spark-k /opt/spark-k/
-$ sudo cp spark-k-finalize /opt/spark-k/
-$ sudo cp spark-k-initialize /opt/spark-k/
-$ sudo cp spark-k-submit.py /opt/spark-k/spark-k-submit
-$ sudo cp spark-k-wait-initialize.py /opt/spark-k/spark-k-wait-initialize
-$ sudo cp spark-k-wait-spark-job-finish.py /opt/spark-k/spark-k-wait-spark-job-finish
-$ sudo chmod -R a+rx /opt/spark-k
-</pre>
 
+    $ cd spark-k
+    $ sudo cp spark-k /opt/spark-k/
+    $ sudo cp spark-k-finalize /opt/spark-k/
+    $ sudo cp spark-k-initialize /opt/spark-k/
+    $ sudo cp spark-k-submit.py /opt/spark-k/spark-k-submit
+    $ sudo cp spark-k-wait-initialize.py /opt/spark-k/spark-k-wait-initialize
+    $ sudo cp spark-k-wait-spark-job-finish.py /opt/spark-k/spark-k-wait-spark-job-finish
+    $ sudo chmod -R a+rx /opt/spark-k
