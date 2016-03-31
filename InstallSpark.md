@@ -3,6 +3,7 @@
 0. Maven を入れる
 1. Snappy のクロスビルド (フロントエンド上でビルド)
 2. Spark のビルド (フロントエンド上でビルド)
+3. spark-k のインストール (スクリプトのためビルドは不要)
 
 ***
 
@@ -107,7 +108,9 @@ $ ./make-distribution.sh --name sparkk --tgz --mvn `which mvn` -Psparkr
 </pre>
 
 > MEMO: "-Psparkr" adds a profile for using R language.
+
 > MEMO: JAVA_TOOL_OPTIONS はめちゃ試行錯誤した...
+
 > MEMO: Options in JAVA_TOOL_OPTIONS are passed to JVM as default options.  A similar _JAVA_OPTIONS is defined by Oracle.
 
 次に、計算ノード上で /opt/aics/spark 以下に spark-1.6.0-bin-sparkk.tgz を展開する。
@@ -127,6 +130,27 @@ $ tar zxf ~/spark/spark-1.6.0-bin-sparkk.tgz
 $ ./build/zinc-0.3.5.3/bin/zinc -shutdown
 </pre>
 
+**
+
+## spark-k のインストール
+
+フロントエンド側で git clone してスクリプトを取得する。
+<pre>
+$ export PATH=/opt/local/Python-2.7.3/bin:${PATH}
+$ git clone https://github.com/pf-aics-riken/spark-k.git
+</pre>
+
+計算ノード側にディレクトリごとコピーし、次のようにファイルをインストールする。
+<pre>
+$ cd spark-k
+$ sudo cp spark-k /opt/spark-k/
+$ sudo cp spark-k-finalize /opt/spark-k/
+$ sudo cp spark-k-initialize /opt/spark-k/
+$ sudo cp spark-k-submit.py /opt/spark-k/spark-k-submit
+$ sudo cp spark-k-wait-initialize.py /opt/spark-k/spark-k-wait-initialize
+$ sudo cp spark-k-wait-spark-job-finish.py /opt/spark-k/spark-k-wait-spark-job-finish
+$ sudo chmod -R a+rx /opt/spark-k
+</pre>
 ***
 
 ## (不要) フロントエンド用 R のビルド
@@ -156,118 +180,4 @@ $ ./configure --prefix=/opt/aics/R CFLAGS=-O2 CXXFLAGS=-O2 FCFLAGS=-O2
 $ make
 $ make check
 $ make install
-</pre>
-
-****
-
-<pre>
-3.3  	「京」でのコンパイル方法
-
-ビルドはすべて「京」のログインノードで行います。なお「京」Spark 起動終了機構のビルドはすべてスクリプトで構成されているため、ビルド作業は不要となります。
-
-3.3.1	必要ソフトウェアのインストール
-
-この節ではApache Spark のビルドに必要なソフトウェアのビルド、および、インストール手順について説明いたします。なおこれらのソフトウェアはビルド時のみにだけ使用されるため、ユーザのホームディレクトリ下にインストールすることを想定しています。
-
-maven 3.3.3 のインストール
-
-次のコマンドを実行し maven 3.3.3 のインストールを行います。
-
-$ wget http://ftp.yz.yamagata-u.ac.jp/pub/network/apache/maven/maven-3/3.3.3/binaries/apache-maven-3.3.3-bin.zip
-$ unzip apache-maven-3.3.3-bin.zip
-$ mkdir -p ~/local/opt
-$ mv apache-maven-3.3.3 ~/local/opt/maven
-
-R 3.2.3 のビルドとインストール
-
-次のコマンドを実行し R 3.2.3 のインストールを行います。
-
-$ wget https://cran.r-project.org/src/base/R-3/R-3.2.3.tar.gz
-$ tar zxf R-3.2.3.tar.gz
-$ ./configure --prefix=~/local/opt/R
-$ make
-$ make install
-
-3.3.2	依存するライブラリのクロスビルド
-
-Apache Spark が依存する次のライブラリは Sparc 64-bit アーキテクチャで使用するため、Apache Spark のビルド前に前もってクロスビルドを行う必要があります。
-
-ライブラリ名	バージョン
-snappy-java	1.1.2
-
-ビルドのための環境変数
-
-以降の手順ではJavaと、前節でインストールを行ったソフトウェアを使用するため、次のコマンドでそれぞれに必要な環境変数を設定します。
-
-$ export JAVA_HOME=/usr/java/jdk1.7.0_67/
-$ export JAVA_OPTS="-Xms1024m -Xmx1024m -Xss128m -XX:MaxPermSize=256m -XX:ReservedCodeCacheSize=1024m -XX:ParallelGCThreads=2"
-$ export _JAVA_OPTIONS="-Xms1024m -Xmx1024m -Xss128m -XX:MaxPermSize=256m -XX:ReservedCodeCacheSize=1024m -XX:ParallelGCThreads=2"
-$ export MAVEN_OPTS="-Xms1024m -Xmx1024m -Xss128m -XX:MaxPermSize=256m -XX:ReservedCodeCacheSize=1024m -XX:ParallelGCThreads=2"
-$ export PATH=~/local/opt/mave/bin:~/local/opt/R/bin:${PATH}
-
-snappy-java 1.1.2
-
-次のコマンドにより、snappy-java 1.1.2 のビルドを行います。
-
-$ git clone https://github.com/xerial/snappy-java.git
-$ cd snappy-java
-$ git checkout 1.1.2
-$ make native \
-  USE_GIT=yes \
-  GIT_REPO_URL=https://github.com/google/snappy.git \
-  GIT_SNAPPY_BRANCH=1ff9be9b8fafc8528ca9e055646f5932aa5db9c4 \
-  OS_NAME=Linux OS_ARCH=sparcv9 \
-  CXX=FCCpx \
-  CXXFLAGS="-Ilib/inc_linux -I${JAVA_HOME}/include -Ilib/inc_mac -O2 -Xg -KPIC -fvisibility=hidden -Itarget/snappy-1.1.2 -DHAVE_CONFIG_H" \
-  STRIP=/opt/FJSVtclang/GM-1.2.0-18/util/bin/sparc64-unknown-linux-gnu-strip \
-  LINKFLAGS="-shared"
-$ make \
-  USE_GIT=yes \
-  GIT_REPO_URL=https://github.com/google/snappy.git \
-  GIT_SNAPPY_BRANCH=1ff9be9b8fafc8528ca9e055646f5932aa5db9c4
-$ mvn install install:install-file \
-  -Dfile=`pwd`/target/snappy-java-1.1.2.jar \
-  -DgroupID=org.xerial.snappy \
-  -DartifactId=snappy-java \
-  -Dversion=1.1.2 \
-  -Dpackaging=jar \
-  -DgeneratePom=true
-
-3.3.3	Apache Spark のビルド
-
-納品物件「ソースコード」中のsparkディレクトリをログインノードにコピーし、次のコマンドを実行します。
-
-$ cd spark
-$ ./make-distribution.sh --name custom-spark --tgz -Psparkr
-
-以上で Apache Spark のビルドは完了となります。
-
-3.4  	「京」での導入手順説明
-
-3.4.1	「京」でのインストール方法
-
-本節では「京」の計算ノードに Apache Spark、及び、「京」Spark 起動終了機構をインストールする方法について説明いたします。
-
-3.4.2	Apache Spark のインストール
-
-前節「Apache Spark のビルド」で作成した spark-1.6.0-bin-custom-spark.tgzを計算ノードにコピーし、次のコマンドを実行します。
-
-$ tar zxf spark-1.6.0-bin-custom-spark.tgz
-$ sudo mv spark-1.6.0-bin-custom-spark /opt/spark
-$ sudo chmod -R a+x /opt/spark/sbin
-$ sudo chmod -R a+x /opt/spark/bin
-$ sudo chmod -R a+r /opt/spark/bin
-
-以上で Apache Spark のインストールは完了となります。
-
-3.4.3	「京」Spark 起動終了機構
-
-納品物件「ソースコード」中のspark-k ディレクトリを計算ノードにコピーし、次のコマンドを実行します。
-
-$ cd spark-k
-$ python setup.py build
-$ sudo cp ./scripts/* /opt/spark-k
-$ sudo chmod -R a+rx /opt/spark-k
-
-以上で「京」Spark 起動終了機構のインストールは完了となります。
 </pre>
