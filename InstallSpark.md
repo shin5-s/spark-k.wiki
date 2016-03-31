@@ -1,12 +1,11 @@
 ## 概要
-
 0. Maven を入れる
 1. 環境変数の設定
 2. Snappy のクロスビルド
 3. Spark のビルド
 4. spark-k のインストール
 
-## Maven を入れる
+## 1. Maven を入れる
 
 次のようにして maven をローカルにインストールする。
 
@@ -15,17 +14,19 @@
     $ mkdir -p ~/local/opt
     $ mv apache-maven-3.3.3 ~/local/opt/maven
 
-## 環境変数の設定
+## 2. 環境変数の設定
+
+次のように環境変数を設定する。
 
     $ export JAVA_HOME=/usr/java/jdk1.7.0_67
     $ export PATH=~/local/opt/maven/bin:${JAVA_HOME}/bin:/opt/aics/R/bin:$PATH
     $ export JAVA_TOOL_OPTIONS="-Xmx1g -XX:ParallelGCThreads=1"
 
-## Snappy のクロスビルド
+## 3. Snappy のクロスビルド
 
 Spark で使う圧縮ライブラリをクロス・ビルドする。
 
-### Snappy-java を取ってくる。
+### 3.1. Snappy-java を取ってくる。
 
 snappy-java リポジトリの 1.1.2 タグを使用する。
 
@@ -33,14 +34,14 @@ snappy-java リポジトリの 1.1.2 タグを使用する。
     $ cd snappy-java
     $ git checkout 1.1.2 -b 1.1.2
 
-### パッチを当てる
+### 3.2. パッチを当てる
 前節と同じディレクトリで、次のコマンドでパッチを取得し、パッチを適用する。
 
     $ git reset HEAD --hard
     $ wget https://raw.githubusercontent.com/pf-aics-riken/spark-k/master/snappy-java.patch.txt
     $ git apply snappy-java.patch.txt
 
-### クロスの gcc がないので fcc で代用する
+### 3.3. クロスの gcc がないので fcc で代用する
 fcc は富士通のコンパイラ (fccpx はクロスコンパイラ)
 
     $ mkdir -p ~/bin/
@@ -52,7 +53,7 @@ fcc は富士通のコンパイラ (fccpx はクロスコンパイラ)
     FCCpx -Xg $*
     $ chmod +x ~/bin/*
 
-### make する
+### 3.4. make する
 snappy-java を clone したディレクトリ上で、次のコマンドを実行する。
 
     $ export JAVA_HOME=/usr/java/jdk1.7.0_67
@@ -60,7 +61,7 @@ snappy-java を clone したディレクトリ上で、次のコマンドを実�
     $ export PATH=~/bin:${PATH}
     $ make
 
-### maven ローカルリポジトリへの配置
+### 3.5. maven ローカルリポジトリに配置する
 
 前節と同じディレクトリで、次のコマンドにより maven ローカルリポジトリ (~/.m2 の下) に前の手順で作成した Snappy-java の jar ファイルを配置する。
 
@@ -71,11 +72,11 @@ snappy-java を clone したディレクトリ上で、次のコマンドを実�
 
 maven ローカルリポジトリに置いたファイルは Spark のビルド時に使用される。
 
-## Spark のビルド
+## 4. Spark のビルド
 
 フロントエンドノードでビルドする。 これは Spark のビルド中に、外部の Maven リポジトリから依存する jar ファイルを取得するためである。
 
-### git clone する
+### 4.1. git clone する
 
 github から memory alignment の patch 済みのソースを取ってくる。
 
@@ -83,7 +84,7 @@ github から memory alignment の patch 済みのソースを取ってくる。
     $ cd spark
     $ git checkout spark-k-1.6.0
 
-### ビルド
+### 4.2. ビルド
 
 前節と同じディレクトリでビルドする。
 
@@ -108,7 +109,7 @@ spark-1.6.0-bin-sparkk/ 以下に bin、sbin、lib 等がある。
 
     $ ./build/zinc-0.3.5.3/bin/zinc -shutdown
 
-## spark-k のインストール
+## 5. spark-k のインストール
 
 フロントエンド側で git clone してスクリプトを取得する。
 
