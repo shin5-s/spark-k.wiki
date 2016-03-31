@@ -107,6 +107,8 @@ $ ./build/zinc-0.3.5.3/bin/zinc -shutdown
 $ ./make-distribution.sh --name sparkk --tgz --mvn `which mvn` -Psparkr
 </pre>
 
+「zinc -shutdown」の行は初回ビルド時に失敗するが問題はない。
+
 > MEMO: "-Psparkr" adds a profile for using R language.
 
 > MEMO: JAVA_TOOL_OPTIONS はめちゃ試行錯誤した...
