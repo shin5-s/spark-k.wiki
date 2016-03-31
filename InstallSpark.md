@@ -101,7 +101,7 @@ github から memory alignment の patch 済みのソースを取ってくる。
 
 * ./build/mvn はエラーとなるが問題ない
 
-### 4.2. インストール
+### 4.3. インストール
 
 計算ノード上で /opt/aics/spark 以下に spark-1.6.0-bin-sparkk.tgz を展開する。
 
