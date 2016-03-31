@@ -1,11 +1,10 @@
 ## 概要
 
 0. Maven を入れる
-1. Snappy のクロスビルド (フロントエンド上でビルド)
-2. Spark のビルド (フロントエンド上でビルド)
-3. spark-k のインストール
-
-***
+1. 環境変数の設定
+2. Snappy のクロスビルド
+3. Spark のビルド
+4. spark-k のインストール
 
 ## Maven を入れる
 
@@ -18,7 +17,13 @@ $ mkdir -p ~/local/opt
 $ mv apache-maven-3.3.3 ~/local/opt/maven
 </pre>
 
-***
+## 環境変数の設定
+
+<pre>
+$ export JAVA_HOME=/usr/java/jdk1.7.0_67
+$ export PATH=~/local/opt/maven/bin:${JAVA_HOME}/bin:/opt/aics/R/bin:$PATH
+$ export JAVA_TOOL_OPTIONS="-Xmx1g -XX:ParallelGCThreads=1"
+</pre>
 
 ## Snappy のクロスビルド
 
@@ -35,7 +40,6 @@ $ git checkout 1.1.2 -b 1.1.2
 </pre>
 
 ### パッチを当てる
-
 前節と同じディレクトリで、次のコマンドでパッチを取得し、パッチを適用する。
 <pre>
 $ git reset HEAD --hard
@@ -44,15 +48,12 @@ $ git apply snappy-java.patch.txt
 </pre>
 
 ### クロスの gcc がないので fcc で代用する
-
 fcc は富士通のコンパイラ (fccpx はクロスコンパイラ)
-
 <pre>
 $ mkdir -p ~/bin/
 $ cat > ~/bin/sparc64-unknown-linux-gnu-gcc
 #!/bin/ksh
 fccpx -Xg $*
-
 $ cat > ~/bin/sparc64-unknown-linux-gnu-g++
 #!/bin/ksh
 FCCpx -Xg $*
@@ -60,7 +61,6 @@ $ chmod +x ~/bin/*
 </pre>
 
 ### make する
-
 snappy-java を clone したディレクトリ上で、次のコマンドを実行する。
 <pre>
 $ export JAVA_HOME=/usr/java/jdk1.7.0_67
@@ -79,8 +79,6 @@ $ mvn install:install-file -Dfile=target/snappy-java-1.1.2.jar \
   -Dversion=1.1.2 -Dpackaging=jar -DgeneratePom=true
 </pre>
 maven ローカルリポジトリに置いたファイルは Spark のビルド時に使用される。
-
-***
 
 ## Spark のビルド
 
@@ -103,21 +101,12 @@ $ git checkout spark-k-1.6.0
 ビルドが完了すると tar で package された spark-1.6.0-bin-sparkk.tgz ができる。
 
 <pre>
-$ export JAVA_HOME=/usr/java/jdk1.7.0_67
-$ export PATH=$JAVA_HOME/bin:/opt/aics/R/bin:$PATH
-$ export JAVA_TOOL_OPTIONS="-Xmx512m -Xss8m -XX:ReservedCodeCacheSize=128m -XX:ParallelGCThreads=1"
 $ ./build/mvn
 $ ./build/zinc-0.3.5.3/bin/zinc -shutdown
 $ ./make-distribution.sh --name sparkk --tgz -Psparkr
 </pre>
 
 * ./build/mvn はエラーとなるが問題ない
-
-> MEMO: "-Psparkr" adds a profile for using R language.
-
-> MEMO: JAVA_TOOL_OPTIONS はめちゃ試行錯誤した...
-
-> MEMO: Options in JAVA_TOOL_OPTIONS are passed to JVM as default options.  A similar _JAVA_OPTIONS is defined by Oracle.
 
 次に、計算ノード上で /opt/aics/spark 以下に spark-1.6.0-bin-sparkk.tgz を展開する。
 
@@ -135,8 +124,6 @@ $ tar zxf ~/spark/spark-1.6.0-bin-sparkk.tgz
 <pre>
 $ ./build/zinc-0.3.5.3/bin/zinc -shutdown
 </pre>
-
-**
 
 ## spark-k のインストール
 
