@@ -16,6 +16,7 @@ $ wget http://ftp.yz.yamagata-u.ac.jp/pub/network/apache/maven/maven-3/3.3.3/bin
 $ unzip apache-maven-3.3.3-bin.zip
 $ mkdir -p ~/local/opt
 $ mv apache-maven-3.3.3 ~/local/opt/maven
+$ export PATH=~/local/opt/maven/bin:${PATH}
 </pre>
 
 ***
