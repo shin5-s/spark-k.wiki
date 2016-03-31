@@ -8,7 +8,14 @@
 
 ## Maven を入れる
 
-apache-maven-3.3.3 を取ってくる。
+次のようにして maven をローカルにインストールする。
+
+<pre>
+$ wget http://ftp.yz.yamagata-u.ac.jp/pub/network/apache/maven/maven-3/3.3.3/binaries/apache-maven-3.3.3-bin.zip
+$ unzip apache-maven-3.3.3-bin.zip
+$ mkdir -p ~/local/opt
+$ mv apache-maven-3.3.3 ~/local/opt/maven
+</pre>
 
 ***
 
@@ -61,25 +68,28 @@ $ make
 </pre>
 
 ### maven ローカルリポジトリへの配置
+次のコマンドで maven ローカルリポジトリ (~/.m2 の下) に前の手順で作成した Snappy-java の jar ファイルを配置する。
 <pre>
 $ mvn install:install-file -Dfile=target/snappy-java-1.1.2.jar \
   -DgroupId=org.xerial.snappy -DartifactId=snappy-java \
   -Dversion=1.1.2 -Dpackaging=jar -DgeneratePom=true
 </pre>
+maven ローカルリポジトリに置いたファイルは Spark のビルド時に使用される。
 
 ***
 
 ## Spark のビルド
 
-計算ノードでビルドする。
+フロントエンドノードでビルドする。 これは Spark のビルド中に、外部の Maven リポジトリから依存する jar ファイルを取得するためである。
 
 ### git clone する
 
-フロントエンドで git clone する。計算ノードに git が入ってない。
 github から memory alignment の patch 済みのソースを取ってくる。
 
 <pre>
-$ git clone https://github.com/pf-aics-riken/spark -b spark-k-1.6.0
+$ git clone https://github.com/pf-aics-riken/spark
+$ cd spark
+$ git checkout spark-k-1.6.0
 </pre>
 
 ### ビルド
@@ -89,19 +99,15 @@ $ git clone https://github.com/pf-aics-riken/spark -b spark-k-1.6.0
 ビルドが完了すると tar で package された spark-1.6.0-bin-sparkk.tgz ができる。
 
 <pre>
-$ . /work/system/Env_base
-$ cd spark
-$ export JAVA_HOME=/opt/local/openjdk7u45
+$ export JAVA_HOME=/usr/java/jdk1.7.0_67
 $ export PATH=path-to-maven/bin:$JAVA_HOME/bin:/opt/aics/R/bin:$PATH
 $ export JAVA_TOOL_OPTIONS="-Xmx512m -Xss8m -XX:ReservedCodeCacheSize=128m -XX:ParallelGCThreads=1"
 $ ./build/zinc-0.3.5.3/bin/zinc -shutdown
-$ ./make-distribution.sh --name sparkk --tgz -Psparkr
+$ ./make-distribution.sh --name sparkk --tgz --mvn `which mvn` -Psparkr
 </pre>
 
 > MEMO: "-Psparkr" adds a profile for using R language.
-
 > MEMO: JAVA_TOOL_OPTIONS はめちゃ試行錯誤した...
-
 > MEMO: Options in JAVA_TOOL_OPTIONS are passed to JVM as default options.  A similar _JAVA_OPTIONS is defined by Oracle.
 
 次に、計算ノード上で /opt/aics/spark 以下に spark-1.6.0-bin-sparkk.tgz を展開する。
