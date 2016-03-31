@@ -1,8 +1,8 @@
 ## 概要
 0. Maven を入れる
 1. 環境変数の設定
-2. Snappy のクロスビルド
-3. Spark のビルド
+2. Snappy-java のビルド
+3. Spark のビルドとインストール
 4. spark-k のインストール
 
 ## 1. Maven を入れる
@@ -22,7 +22,7 @@
     $ export PATH=~/local/opt/maven/bin:${JAVA_HOME}/bin:/opt/aics/R/bin:$PATH
     $ export JAVA_TOOL_OPTIONS="-Xmx1g -XX:ParallelGCThreads=1"
 
-## 3. Snappy のクロスビルド
+## 3. Snappy-java のビルド
 
 Spark で使う圧縮ライブラリをクロス・ビルドする。
 
@@ -41,8 +41,10 @@ snappy-java リポジトリの 1.1.2 タグを使用する。
     $ wget https://raw.githubusercontent.com/pf-aics-riken/spark-k/master/snappy-java.patch.txt
     $ git apply snappy-java.patch.txt
 
-### 3.3. クロスの gcc がないので fcc で代用する
-fcc は富士通のコンパイラ (fccpx はクロスコンパイラ)
+### 3.3. クロスコンパイルの準備
+
+クロスの gcc がないので fcc で代用する。
+fcc は富士通のコンパイラである (fccpx はクロスコンパイラ)。
 
     $ mkdir -p ~/bin/
     $ cat > ~/bin/sparc64-unknown-linux-gnu-gcc
@@ -53,13 +55,16 @@ fcc は富士通のコンパイラ (fccpx はクロスコンパイラ)
     FCCpx -Xg $*
     $ chmod +x ~/bin/*
 
-### 3.4. make する
+### 3.4. ビルド
+
 snappy-java を clone したディレクトリ上で、次のコマンドを実行する。
 
     $ export JAVA_HOME=/usr/java/jdk1.7.0_67
     $ export JAVA_TOOL_OPTIONS="-Xmx3g -XX:ParallelGCThreads=1"
     $ export PATH=~/bin:${PATH}
     $ make
+
+make コマンド内で snappy 本体のクロスコンパイルも行われる。
 
 ### 3.5. maven ローカルリポジトリに配置する
 
@@ -72,11 +77,11 @@ snappy-java を clone したディレクトリ上で、次のコマンドを実�
 
 maven ローカルリポジトリに置いたファイルは Spark のビルド時に使用される。
 
-## 4. Spark のビルド
+## 4. Spark のビルドとインストール
 
 フロントエンドノードでビルドする。 これは Spark のビルド中に、外部の Maven リポジトリから依存する jar ファイルを取得するためである。
 
-### 4.1. git clone する
+### 4.1. ソースコードの取得
 
 github から memory alignment の patch 済みのソースを取ってくる。
 
@@ -96,7 +101,9 @@ github から memory alignment の patch 済みのソースを取ってくる。
 
 * ./build/mvn はエラーとなるが問題ない
 
-次に、計算ノード上で /opt/aics/spark 以下に spark-1.6.0-bin-sparkk.tgz を展開する。
+### 4.2. インストール
+
+計算ノード上で /opt/aics/spark 以下に spark-1.6.0-bin-sparkk.tgz を展開する。
 
 spark-1.6.0-bin-sparkk/ 以下に bin、sbin、lib 等がある。
 
