@@ -40,13 +40,15 @@ $ git apply snappy-java.patch.txt
 fcc は富士通のコンパイラ (fccpx はクロスコンパイラ)
 
 <pre>
-% cat ~/bin/sparc64-unknown-linux-gnu-gcc
+$ mkdir -p ~/bin/
+$ cat > ~/bin/sparc64-unknown-linux-gnu-gcc
 #!/bin/ksh
 fccpx -Xg $*
 
-% cat ~/bin/sparc64-unknown-linux-gnu-g++
+$ cat > ~/bin/sparc64-unknown-linux-gnu-g++
 #!/bin/ksh
 FCCpx -Xg $*
+$ chmod +x ~/bin/*
 </pre>
 
 ### make する
