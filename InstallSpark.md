@@ -36,9 +36,9 @@ $ git checkout 1.1.2 -b 1.1.2
 
 ### パッチを当てる
 
-[https://github.com/pf-aics-riken/spark-k/blob/master/snappy-java.patch.txt](../blob/master/snappy-java.patch.txt)
-
+次のコマンドでパッチを取得し、パッチを適用する。
 <pre>
+$ git reset HEAD --hard
 $ wget https://raw.githubusercontent.com/pf-aics-riken/spark-k/master/snappy-java.patch.txt
 $ git apply snappy-java.patch.txt
 </pre>
