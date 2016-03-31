@@ -20,7 +20,7 @@
 
     $ export JAVA_HOME=/usr/java/jdk1.7.0_67
     $ export PATH=~/local/opt/maven/bin:${JAVA_HOME}/bin:/opt/aics/R/bin:$PATH
-    $ export JAVA_TOOL_OPTIONS="-Xmx1g -XX:ParallelGCThreads=1"
+    $ export JAVA_TOOL_OPTIONS="-Xmx2g -XX:ParallelGCThreads=1"
 
 ## 3. Snappy-java のビルド
 
