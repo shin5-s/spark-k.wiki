@@ -120,7 +120,6 @@ spark-1.6.0-bin-sparkk/ 以下に bin、sbin、lib 等がある。
 
 フロントエンド側で git clone してスクリプトを取得する。
 
-    $ export PATH=/opt/local/Python-2.7.3/bin:${PATH}
     $ git clone https://github.com/pf-aics-riken/spark-k.git
 
 計算ノード側にディレクトリごとコピーし、次のようにファイルをインストールする。
