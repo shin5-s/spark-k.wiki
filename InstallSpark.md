@@ -36,7 +36,7 @@ $ git checkout 1.1.2 -b 1.1.2
 
 ### パッチを当てる
 
-次のコマンドでパッチを取得し、パッチを適用する。
+前節と同じディレクトリで、次のコマンドでパッチを取得し、パッチを適用する。
 <pre>
 $ git reset HEAD --hard
 $ wget https://raw.githubusercontent.com/pf-aics-riken/spark-k/master/snappy-java.patch.txt
@@ -61,6 +61,7 @@ $ chmod +x ~/bin/*
 
 ### make する
 
+snappy-java を clone したディレクトリ上で、次のコマンドを実行する。
 <pre>
 $ export JAVA_HOME=/usr/java/jdk1.7.0_67
 $ export JAVA_TOOL_OPTIONS="-Xmx3g -XX:ParallelGCThreads=1"
@@ -69,7 +70,8 @@ $ make
 </pre>
 
 ### maven ローカルリポジトリへの配置
-次のコマンドで maven ローカルリポジトリ (~/.m2 の下) に前の手順で作成した Snappy-java の jar ファイルを配置する。
+
+前節と同じディレクトリで、次のコマンドにより maven ローカルリポジトリ (~/.m2 の下) に前の手順で作成した Snappy-java の jar ファイルを配置する。
 <pre>
 $ export PATH=~/local/opt/maven/bin:${PATH}
 $ mvn install:install-file -Dfile=target/snappy-java-1.1.2.jar \
@@ -96,7 +98,7 @@ $ git checkout spark-k-1.6.0
 
 ### ビルド
 
-ビルドする。
+前節と同じディレクトリでビルドする。
 
 ビルドが完了すると tar で package された spark-1.6.0-bin-sparkk.tgz ができる。
 
