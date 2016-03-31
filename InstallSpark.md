@@ -101,7 +101,7 @@ $ git checkout spark-k-1.6.0
 
 <pre>
 $ export JAVA_HOME=/usr/java/jdk1.7.0_67
-$ export PATH=path-to-maven/bin:$JAVA_HOME/bin:/opt/aics/R/bin:$PATH
+$ export PATH=~/local/opt/maven/bin:$JAVA_HOME/bin:/opt/aics/R/bin:$PATH
 $ export JAVA_TOOL_OPTIONS="-Xmx512m -Xss8m -XX:ReservedCodeCacheSize=128m -XX:ParallelGCThreads=1"
 $ ./build/zinc-0.3.5.3/bin/zinc -shutdown
 $ ./make-distribution.sh --name sparkk --tgz --mvn `which mvn` -Psparkr
