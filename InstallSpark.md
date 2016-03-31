@@ -16,7 +16,6 @@ $ wget http://ftp.yz.yamagata-u.ac.jp/pub/network/apache/maven/maven-3/3.3.3/bin
 $ unzip apache-maven-3.3.3-bin.zip
 $ mkdir -p ~/local/opt
 $ mv apache-maven-3.3.3 ~/local/opt/maven
-$ export PATH=~/local/opt/maven/bin:${PATH}
 </pre>
 
 ***
@@ -72,6 +71,7 @@ $ make
 ### maven ローカルリポジトリへの配置
 次のコマンドで maven ローカルリポジトリ (~/.m2 の下) に前の手順で作成した Snappy-java の jar ファイルを配置する。
 <pre>
+$ export PATH=~/local/opt/maven/bin:${PATH}
 $ mvn install:install-file -Dfile=target/snappy-java-1.1.2.jar \
   -DgroupId=org.xerial.snappy -DartifactId=snappy-java \
   -Dversion=1.1.2 -Dpackaging=jar -DgeneratePom=true
