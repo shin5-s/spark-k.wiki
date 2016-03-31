@@ -18,12 +18,12 @@ Spark で使う圧縮ライブラリをクロス・ビルドする。
 
 ### Snappy-java を取ってくる。
 
-branch がなくなってるので commit で指定する。
+snappy-java リポジトリの 1.1.2 タグを使用する。
 
 <pre>
 $ git clone https://github.com/xerial/snappy-java.git
 $ cd snappy-java
-$ git checkout eaac67b703ecfeb98cb3b62ea3949be9f6572b93 -b 1.1.2
+$ git checkout 1.1.2 -b 1.1.2
 </pre>
 
 ### パッチを当てる
@@ -31,21 +31,8 @@ $ git checkout eaac67b703ecfeb98cb3b62ea3949be9f6572b93 -b 1.1.2
 [https://github.com/pf-aics-riken/spark-k/blob/master/snappy-java.patch.txt](../blob/master/snappy-java.patch.txt)
 
 <pre>
-git apply snappy-java.patch.txt
-</pre>
-
-このパッチじゃうまく動かない。
-Makefile のパッチだけ当てる。
-Makefile.common の方はパッチの代わりに以下の方法で make する。
-
-<pre>
-$ export JAVA_HOME=/usr/java/jdk1.7.0_67
-$ make native \
-  OS_NAME=Linux OS_ARCH=sparcv9 \
-  CXX=FCCpx \
-  CXXFLAGS="-Ilib/inc_linux -I${JAVA_HOME}/include -Ilib/inc_mac -O2 -Xg -KPIC -fvisibility=hidden -Itarget/snappy-1.1.2 -DHAVE_CONFIG_H" \
-  STRIP=/opt/FJSVtclang/GM-1.2.0-19/util/bin/sparc64-unknown-linux-gnu-strip \
-  LINKFLAGS="-shared"
+$ wget https://raw.githubusercontent.com/pf-aics-riken/spark-k/master/snappy-java.patch.txt
+$ git apply snappy-java.patch.txt
 </pre>
 
 ### クロスの gcc がないので fcc で代用する
@@ -68,8 +55,7 @@ FCCpx -Xg $*
 $ export JAVA_HOME=/usr/java/jdk1.7.0_67
 $ export JAVA_TOOL_OPTIONS="-Xmx3g -XX:ParallelGCThreads=1"
 $ export PATH=~/bin:${PATH}
-$ make native
-$ make (or make package)
+$ make
 </pre>
 
 ### maven ローカルリポジトリへの配置
