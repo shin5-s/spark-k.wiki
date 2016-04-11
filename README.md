@@ -1,9 +1,9 @@
 spark-k
 =======
 
-`spark-k` is a tool for using Apache Spark in the K environment.
+`spark-k` is a tool for Apache Spark on the K environment.
 
-## Installation
+## 1. Installation
 
 Run:
 
@@ -12,9 +12,9 @@ Run:
 # cp build/scripts-2.7/*   <path to install>/
 ```
 
-## Example
+## 2. Example
 
-To use `spark-k`, write a K job script like:
+Write the job script like:
 
 ```shell
 #!/bin/sh
@@ -28,7 +28,7 @@ ${SPARK_HOME}/bin/spark-submit --master ${SPARK_MASTER} <other options> ...
 
 For more examples, see the `templates` directory.
 
-### How it works
+### 2.1. How it works
 
 ```
          rank 0                 rank 1              rank N-1
@@ -43,53 +43,62 @@ For more examples, see the `templates` directory.
  -----------+---------------------+---------------------+-----------
 ```
 
-After you submit the above example with `pjsub`,
-your job script runs in a rank 0 node
+The above example is called as the job script.
+You can submit the job script with the command `pjsub`.
+
+The job script runs in a rank 0 node
 (each K node has a positive integer which is called *rank*).
 
-When the script sources `spark-k-initialize`,
-it starts a Spark Master in a rank 0 node and
-also starts Spark Workers in all other nodes.
+`spark-k-initialize` starts Spark Master in a rank 0 node
+and Spark Workers start in all other nodes.
 
-When the script sources `spark-k-finalize`,
-it waits until all Spark jobs finishes.
-Then it stops a Spark Master and all Spark Workers.
+`spark-k-finalize` stops a Spark Master and all Spark Workers.
 
-## Write K job script
+## 3. How to write the job script
 
-The K job script is a shell script.
-K user submits K job written in this script with the `pjsub` command.
-
-You can write `pjsub` options in the K job script like:
+The job script is a shell script.
+You can submit a K job written in this script with the `pjsub` command like:
 
 ```
-#PJM <pjsub option>
+$ pjsub --rsc-list "node=8" --rsc-list "rscgrp=small" your_job.sh
+```
+
+You can write `pjsub` options in the job script like:
+
+```
+#PJM --rsc-list "node=8"
+#PJM --rsc-list "rscgrp=small"
 ```
 
 For more detail, see manpage or help of `pjsub`.
 
-### spark-k scripts
+### 3.1. Directories
 
-You should use `spark-k-initialize` before any spark commands.
+While writing K job scripts,
+you should consider there are two types of directories:
 
-### Directories
-
-While writing K job scripts, you should consider there are two types of directories:
-* The common file directory
 * The rank number directory
+* The common file directory
 
-#### The rank number directory
+#### 3.1.1. The rank number directory
 
-you can use the rank number directory by executing `pjsub` with `--mpi "use-rankdir"`,
+You can use the rank number directory
+by executing `pjsub` with `--mpi "use-rankdir"`,
 
-All K node have own rank number directory,
-and the rank number directory is never accessd from other nodes.
+For each K jobs,
+all K nodes prepare its own rank number directory,
+and the directory is never accessd from other nodes.
 
-When you use the rank number directory, your job script runs in it.
+When you use the rank number directory,
+the rank directory is the start position of your job script..
 
-`spark-k` recommends to use the rank number directory for the peformance of Spark.
+`spark-k` recommends
+to use the rank number directory for the peformance of Spark.
 
-#### The common file directory
+#### 3.1.2. The common file directory
+
+For each K jobs,
+all K nodes prepare the common file directory.
 
 The common file directory is able to accessd from all nodes
 and its contents are synced for all nodes.
@@ -100,54 +109,62 @@ the common file directory is a parent directory of it.
 When you don't use the rank number directory,
 your job script runs in it.
 
-## Stage In/Out
+### 3.2. Stage In/Out
 
-### Input for Spark apllications
+To put the input for Spark applications into the K node,
+you should pass stage-in options to `pjsub`.
+
+And to get the output from Spark applications in the K node,
+you should also pass stage-out options.
+
+#### 3.2.1. Input for Spark apllications
 
 Input files for Spark applications should be put in the common file directory.
 
-To stage in the input files, write the following line in the K job script:
+To stage in the input files, write the following line in the job script:
 
 ```
 #PJM --stgin "rank=0 <path to the input file> ./../"
 ```
 
-### Output of Spark apllications
+#### 3.2.2. Output from Spark apllications
 
 To retrieve output files from Spark application,
 it is recommend to put output files in the common file directory.
 
-To stage out the output files, write the following line in the K job script:
+To stage out the output files, write the following line in the job script:
 
 ```
 #PJM --stgout-dir "rank=0 <path to the output directory> ./"
 ```
 
-### Log files
+#### 3.2.3. Output from Spark master/worker
+
+##### 3.2.3.1. Log files
 
 Log files of Spark Master/Worker are created in `logs` directory
 in the rank number directory.
 
-To stage out these logs, write the following line in the K job script:
+To stage out these logs, write the following line in the job script:
 
 ```
 #PJM --stgout-dir "rank=* ./logs/ ./logs/ recursive=10"
 ```
 
-### Workspaces
+##### 3.2.3.2. Workspaces
 
 The workspace of a Spark executor is the `work` directory
 in the rank number directory.
 
-To stage out these workspaces, write the following line in the K job script:
+To stage out these workspaces, write the following line in the job script:
 
 ```
 #PJM --stgout-dir "rank=* ./work/ ./work/ recursive=10"
 ```
 
-## Usage
+## 4. Usage
 
-### spark-k-initialize
+### 4.1. spark-k-initialize
 
 ```shell
 . <path to install>/spark-k-initialize
@@ -174,7 +191,7 @@ the following shell variables before source ths script:
 If you want to run Spark driver and Spark master in different nodes,
 define `SEPARATE_DRIVER_NODE` and sumbmit a Spark application with `--deploy-mode client`.
 
-### spark-k-finalize
+### 4.2. spark-k-finalize
 
 ```shell
 . <path to install>/spark-k-finalize
@@ -183,7 +200,7 @@ define `SEPARATE_DRIVER_NODE` and sumbmit a Spark application with `--deploy-mod
 Waits all spark job finish,
 then stops a Spark master and all Spark workers.
 
-### spark-k-wait-initialize
+### 4.3. spark-k-wait-initialize
 
 ```
 usage: spark-k-wait-initialize [-h] [--host HOST] [--port PORT]
@@ -211,7 +228,7 @@ Waits until Spark workers connect to the Spark master.
 `spark-k-initialize` executes this script,
 so you might not use this script explictly.
 
-### spark-k-wait-spark-job-finish
+### 4.4. spark-k-wait-spark-job-finish
 
 ```
 usage: spark-k-wait-spark-job-finish [-h] [--host HOST] [--port PORT]
@@ -235,7 +252,7 @@ Waits until all Spark jobs finish.
 `spark-k-finalize` executes this script,
 so you might not use this script explictly.
 
-### spark-k-submit
+### 4.5. spark-k-submit
 
 ```
 Usage: spark-k-submit [-h|--help] spark_arguments ...
@@ -261,7 +278,7 @@ ${SPARK_HOME}/bin/spark-submit --master ${SPARK_MASTER} <other options>...
 `spark-k-submit` add or replace the **--master** option
 for the Spark environment on K.
 
-### spark-k
+### 4.6. spark-k
 
 ```
 spark-k <command>...:
@@ -284,13 +301,13 @@ is the same as the following:
 . <path to install>/spark-k-finalize
 ```
 
-## Limitation
+## 5. Limitation
 
-### Upper bound of the number of K nodes
+### 5.1. Upper bound of the number of K nodes
 
 For using Spark on K, the upper bound of K nodes is `1021`.
 
-### Compression codec
+### 5.2. Compression codec
 
 Don't choose `lzf` for compression codec.
 The library doesn't work in K.
