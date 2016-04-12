@@ -1,30 +1,32 @@
 spark-k
 =======
 
-`spark-k` is a tool that helps writing brief job scripts using Spark on the K computer.
+## 1.  Introduction
 
-## 1. Spark on the K computer
+spark-k is utilities for Spark running on K computer, helps ordinary Spark
+cluster user to adapt Spark running on super computer specific environment.
 
 This section is mainly for Spark users on dedicated cluster environment.
 
-Compared to such an environment, super computers, including the K computer,
-differ in following characteristics:
+Compared to ordinary Spark cluster environment, super computers, including the K
+computer, differs in following characteristics:
 
-* All the nodes which consist an computing environment is temporally allocated
+* All the nodes which consist an computing environment is temporarily allocated
   for a job. Users request # of nodes to use for a job at a time.
 
 * Technically there is no persistent storage. Users must "stage in" the needed
   input files into specific locations (in many cases it is the current working
   directory of the job) and "stage out" the desired result files.
 
-* The allocated nodes have a rank number, which is defined by the MPI manner.
-  If a user request 32 nodes environment, all the nodes have its own unique rank
-  number, 0 to 31.
+* The allocated nodes have a rank number, which is defined by the MPI manner. If
+  a user request 32 nodes environment, all the nodes have its own unique rank
+  number, 0 to 31. All the nodes are only specifiable/recognized by the rank
+  number, not by hostname/IP address in the temporary node set.
 
-If a user want to run a Spark job in such an environment, the user
-must write the following steps into a job script:
+If a user want to run a Spark job in such an environment, the user must write
+the following steps into a job script:
 
-1. Request to allocate desired nodes with the environment specific
+1. Request to allocate desired # of the nodes with the environment specific
    manner/command to the resource management module.
 
 2. "Stage in" input files with the environment specific manner/command.
@@ -33,9 +35,9 @@ must write the following steps into a job script:
 
 4. Launch Spark workers.
 
-5. Wait until all the workers are registered into the master.
+5. Wait for all the workers are registered into the master.
 
-6. Launch a Spark job by `spark-submit`.
+6. Launch a Spark job by spark-submit.
 
 7. Wait for the Spark job finish.
 
@@ -45,12 +47,13 @@ must write the following steps into a job script:
 
 10. "Stage out" the output files, logs, etc.
 
-In the K computer, those functionalities are accessible by using `pjsub` and
-it's scripting manners/notations.
+In the K computer, those functionalities are accessible by using pjsub and it's
+scripting manners/notations.
+`spark-k` provides functionalities to ease above 3. - 9. steps.
 
-`spark-k` is used to ease above 3) - 9) steps.
 Even with `spark-k`, you still have to use the environment specific
 resource allocation manner/commands and stage-in/out mechanism.
+This section is mainly for Spark users on dedicated cluster environment.
 
 ### 1.1. How to write the job script
 
@@ -68,20 +71,19 @@ You can specify `pjsub` options in the job script like:
 #PJM --rsc-list "rscgrp=small"
 ```
 
-For more detail, see manunal pages or help of `pjsub`.
+For more detail, see manual pages or help of `pjsub`.
 
 #### 1.1.1. File system structure
 
-you should consider there are two types of directories that are used in the jobscript:
+you should consider there are two types of directories that are used in the job script:
 
 * The rank number directory
 * The shared directory
 
 ##### 1.1.1.1. The rank number directory
 
-For `spark-k`, you use the rank number directory
-by executing `pjsub` with `--mpi "use-rankdir"`
-or write the following line in the job script:
+For `spark-k`, use the rank number directory by executing `pjsub` with
+`--mpi "use-rankdir"` or write the following line in the job script:
 
 ```
 #PJM --mpi "use-rankdir"
@@ -159,7 +161,7 @@ To stage these logs out, write the following line in the job script:
 The work directory of a Spark executor is the `work` directory
 in each rank number directory.
 
-To stage these workind directory out,
+To stage these working directory out,
 write the following line in the job script:
 
 ```
@@ -299,7 +301,7 @@ ${SPARK_HOME}/bin/spark-submit --master ${SPARK_MASTER} <other options>...
 ```
 
 `spark-k-submit` add or replace the **--master** option
-for the Spark environment on K.
+for Spark on the K computer.
 
 #### 2.2.2. spark-k
 
@@ -308,7 +310,7 @@ spark-k <command>...:
     --help|-?    show this help.
 ```
 
-`spark-k` is wrapper for any command for the Spark environment on K.
+`spark-k` is wrapper for any command for Spark on the K computer.
 
 ```shell
 spark-k <command> <option>...
