@@ -142,7 +142,7 @@ To stage out the output files, write the following line in the job script:
 #PJM --stgout-dir "rank=0 <path to the output directory> ./"
 ```
 
-##### 1.1.3.3 Output from Spark master/worker
+##### 1.1.3.3. Output from Spark master/worker
 
 ###### 1.1.3.3.1. Log files
 
