@@ -180,11 +180,11 @@ You can use the `spark-k` scripts like in the following job-script:
 
 export PATH=<path to install spark-k>:${PATH}
 
-. <path to install spark-k>/**spark-k-initialize**
+. <path to install spark-k>/*spark-k-initialize*
 
 ${SPARK_HOME}/bin/spark-submit --master ${SPARK_MASTER} <other options> ...
 
-. <path to install spark-k>/**spark-k-finalize**
+. <path to install spark-k>/*spark-k-finalize*
 ```
 
 For more examples, see the `templates` directory.
