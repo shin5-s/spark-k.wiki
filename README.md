@@ -55,32 +55,31 @@ resource allocation manner/commands and stage-in/out mechanism.
 ### 1.1. How to write the job script
 
 The job script is a shell script.
-You can submit a K job written in this script with the `pjsub` command like:
+You can submit a K job written in a shell script with the `pjsub` command like:
 
 ```shell
 $ pjsub --rsc-list "node=8" --rsc-list "rscgrp=small" your_job.sh
 ```
 
-You can write `pjsub` options in the job script like:
+You can specify `pjsub` options in the job script like:
 
 ```
 #PJM --rsc-list "node=8"
 #PJM --rsc-list "rscgrp=small"
 ```
 
-For more detail, see manpage or help of `pjsub`.
+For more detail, see manunal pages or help of `pjsub`.
 
-#### 1.1.1. File System Structure
+#### 1.1.1. File system structure
 
-When you write K job scripts,
-you should consider there are two types of directories:
+you should consider there are two types of directories that are used in the jobscript:
 
 * The rank number directory
 * The shared directory
 
 ##### 1.1.1.1. The rank number directory
 
-For `spark-k`, you should use the rank number directory
+For `spark-k`, you use the rank number directory
 by executing `pjsub` with `--mpi "use-rankdir"`
 or write the following line in the job script:
 
@@ -89,32 +88,37 @@ or write the following line in the job script:
 ```
 
 The rank number directory is accessible
-only from the node that has the same rank number.
+only from the node.
 
-Your job script starts in the rank number directory.
+Your job script starts in the rank number directory on the rank 0 node.
 
 ##### 1.1.1.2. The shared directory
 
 The shared directory is a parent directory of the rank directory.
 
-The shared directory is accessible from all the nodes
-and its contents can be synchronized for all the nodes.
+The shared directory is accessible from all the nodes.
 
-For each K jobs, all K nodes prepare the different shared directory.
+A unique shared directory is prepared for each K job.
 
 #### 1.1.2. Stage In/Out
 
-To put the input for Spark applications into the K node,
-you should pass stage-in options to `pjsub`.
+To put the input data for Spark applications in a K job,
+you can specify stage-in options to `pjsub`.
 
-And to get the output from Spark applications in the K node,
-you should also pass stage-out options.
+And to get the output data of Spark applications in a K job,
+you can also specify stage-out options to `pjsub`.
 
 ##### 1.1.2.1. Input for Spark applications
 
-Input files for Spark applications should be put in the shared directory.
+Input data for Spark applications would be put in the shared directory.
 
-To stage in the input files, write the following line in the job script:
+To stage the input files in, specify options like:
+
+```shell
+$ pjsub --stgin "rank=0 <path to the input file> ./../"  your_job.sh
+```
+
+or write the following line in the job script:
 
 ```
 #PJM --stgin "rank=0 <path to the input file> ./../"
@@ -122,10 +126,16 @@ To stage in the input files, write the following line in the job script:
 
 ##### 1.1.2.2. Output from Spark applications
 
-To retrieve output files from Spark application,
-it is recommend to put output files in the shared directory.
+In many cases, It is useful to put output files in the shared directory,
+so make the application to emit to the shared directory.
 
-To stage out the output files, write the following line in the job script:
+To stage out the output files out, , specify options like:
+
+```shell
+$ pjsub --stgout-dir "rank=0 <path to the output directory> ./" your_job.sh
+```
+
+or write the following line in the job script:
 
 ```
 #PJM --stgout-dir "rank=0 <path to the output directory> ./"
@@ -135,21 +145,22 @@ To stage out the output files, write the following line in the job script:
 
 ###### 1.1.2.3.1. Log files
 
-Log files of Spark Master/Worker are created in `logs` directory
-in the rank number directory.
+Log files of Spark Master/Worker are created in the `logs` directory
+in each rank number directory.
 
-To stage out these logs, write the following line in the job script:
+To stage these logs out, write the following line in the job script:
 
 ```
 #PJM --stgout-dir "rank=* ./logs/ ./logs/ recursive=10"
 ```
 
-###### 1.1.2.3.2. Workspaces
+###### 1.1.2.3.2. Working directory
 
-The work space of a Spark executor is the `work` directory
-in the rank number directory.
+The work directory of a Spark executor is the `work` directory
+in each rank number directory.
 
-To stage out these Workspaces, write the following line in the job script:
+To stage these workind directory out,
+write the following line in the job script:
 
 ```
 #PJM --stgout-dir "rank=* ./work/ ./work/ recursive=10"
@@ -157,7 +168,7 @@ To stage out these Workspaces, write the following line in the job script:
 
 #### 1.1.3. spark-k
 
-You can use spark-k like in the following job-script:
+You can use the `spark-k` scripts like in the following job-script:
 
 ```shell
 #!/bin/sh
@@ -169,11 +180,11 @@ You can use spark-k like in the following job-script:
 
 export PATH=<path to install spark-k>:${PATH}
 
-. <path to install spark-k>/spark-k-initialize
+. <path to install spark-k>/`spark-k-initialize`
 
 ${SPARK_HOME}/bin/spark-submit --master ${SPARK_MASTER} <other options> ...
 
-. <path to install spark-k>/spark-k-finalize
+. <path to install spark-k>/`spark-k-finalize`
 ```
 
 For more examples, see the `templates` directory.
@@ -188,7 +199,7 @@ For more examples, see the `templates` directory.
 . <path to install>/spark-k-initialize
 ```
 
-Initializes a Spark environment in K,
+`spark-k-initialize` initializes a Spark environment in K,
 and defines these shell variables:
 
 * **NODE_NUMBER**   the number of K nodes
@@ -197,16 +208,16 @@ and defines these shell variables:
 * **SPARK_MASTER**  the spark url (i.e. **spark://${K_MASTER_NODE}:7077** )
 * **COMMON_DIR**    the absolute path of the shared directory
 
-You should use `source` to load this script,
+You must use `source` to load this script,
 or you cannot use these shell variables.
 
 You can change behavior of this script by defining
-the following shell variables before source this script:
+the following shell variable before use this script:
 
 * **SEPARATE_DRIVER_NODE** if this variable isn't empty,
   Spark master runs in the rank 1 node if the node exists
 
-If you want to run Spark driver and Spark master in different nodes,
+If you want to run either Spark driver or Spark master in a different node,
 define `SEPARATE_DRIVER_NODE` and submit a Spark application with `--deploy-mode client`.
 
 #### 2.1.2. spark-k-finalize
@@ -215,7 +226,7 @@ define `SEPARATE_DRIVER_NODE` and submit a Spark application with `--deploy-mode
 . <path to install>/spark-k-finalize
 ```
 
-Waits all spark job finish,
+`spark-k-finalize` waits for all spark job finish,
 then stops a Spark master and all Spark workers.
 
 #### 2.1.3. spark-k-wait-initialize
@@ -239,7 +250,7 @@ optional arguments:
                         (default: 0).
 ```
 
-Waits until Spark workers connect to the Spark master.
+`spark-k-wait-initialize` waits for Spark workers connect to the Spark master.
 `spark-k-initialize` uses this script implicitly.
 
 #### 2.1.4. spark-k-wait-spark-job-finish
@@ -259,7 +270,7 @@ optional arguments:
                        RETRYMAX is 0, never stop until all spark jobs finish.
 ```
 
-Waits until all Spark jobs finish.
+`spark-k-wait-spark-job-finish` waits for all Spark jobs finish.
 `spark-k-finalize` uses this script implicitly.
 
 ### 2.2. Convenient scripts
